@@ -205,14 +205,14 @@ export default function App() {
     // 2. Define SEO variables based on language
     const seoData = {
       vi: {
-        title: "Three Bugs Studio | Thiết Kế Website & Phát Triển Phần Mềm tại TP.HCM",
-        description: "Three Bugs Studio - Đội ngũ lập trình viên chuyên nghiệp thiết kế website, phần mềm custom và ứng dụng web vận hành tối ưu, giao diện hiện đại.",
-        keywords: "thiết kế website, thiết kế web tphcm, lập trình phần mềm, làm website uy tín, web app, react, three bugs studio, hcmc"
+        title: "Three Bugs Studio | Xây Dựng Hệ Thống Phần Mềm Cho Doanh Nghiệp tại TP.HCM",
+        description: "Three Bugs Studio xây dựng hệ thống phần mềm đầy đủ cho từng doanh nghiệp: ứng dụng web, trang quản trị, backend, máy chủ và bảo trì sau bàn giao.",
+        keywords: "xây dựng hệ thống phần mềm, phần mềm quản lý doanh nghiệp, hệ thống bán hàng, hệ thống đặt lịch, crm, erp, web app, thiết kế website, three bugs studio, tphcm"
       },
       en: {
-        title: "Three Bugs Studio | Web Design & Software Engineering",
-        description: "Three Bugs Studio - A professional developer studio crafting fast, clean, and durable custom websites and web applications based in Ho Chi Minh City.",
-        keywords: "web design hanoi hcmc, custom software development, professional websites, react developer vietnam, web app, three bugs studio"
+        title: "Three Bugs Studio | Custom Business Systems & Software Engineering",
+        description: "Three Bugs Studio builds complete software systems for each business: web apps, admin panels, backends, servers and aftercare. Based in Ho Chi Minh City.",
+        keywords: "custom business systems, management software, sales and booking systems, crm, erp, custom software development vietnam, web app, three bugs studio"
       }
     };
 
@@ -322,21 +322,9 @@ export default function App() {
             <Marquee
               className="border-y border-line bg-canvas py-4 font-mono text-xs uppercase tracking-[0.25em] text-ink-muted"
               items={lang === "vi"
-                ? ["Thiết kế UI/UX", "Phát triển website", "E-Commerce", "Web App", "Tích hợp AI", "Bảo trì & vá lỗi", "Mẫu website từ 1,5 triệu"]
-                : ["UI/UX design", "Web development", "E-Commerce", "Web apps", "AI integration", "Maintenance & hotfixes", "Templates from 1.5M VND"]}
+                ? ["Hệ thống quản lý", "Bán hàng & đặt lịch", "CRM / ERP", "Backend & máy chủ", "Tích hợp AI", "Bảo trì & vận hành", "Website & mẫu từ 1,5 triệu"]
+                : ["Management systems", "Sales & booking", "CRM / ERP", "Backends & servers", "AI integration", "Maintenance & operations", "Websites & templates from 1.5M VND"]}
             />
-
-            {/* Templates first so budget customers see them right away; then the client journey: what, proof, cost, how, trust, contact */}
-              <StaggeredSection
-                id="app-templates-section"
-                sectorCode="01"
-                sectorName={lang === "vi" ? "MẪU WEBSITE CÓ SẴN" : "READY-MADE TEMPLATES"}
-                lang={lang}
-              >
-                <Suspense fallback={null}>
-                  <TemplatesShowcase lang={lang} />
-                </Suspense>
-              </StaggeredSection>
 
             {/* Services / Capabilities Section */}
               <motion.div
@@ -346,7 +334,7 @@ export default function App() {
               >
                 <StaggeredSection
                   id="app-services-section"
-                  sectorCode="02"
+                  sectorCode="01"
                   sectorName={lang === "vi" ? "DỊCH VỤ" : "SERVICES"}
                   lang={lang}
                 >
@@ -364,7 +352,7 @@ export default function App() {
               >
                 <StaggeredSection
                   id="app-work-section"
-                  sectorCode="03"
+                  sectorCode="02"
                   sectorName={lang === "vi" ? "DỰ ÁN TIÊU BIỂU" : "SELECTED WORK"}
                   lang={lang}
                 >
@@ -382,7 +370,7 @@ export default function App() {
             >
               <StaggeredSection
                 id="app-pricing-section"
-                sectorCode="04"
+                sectorCode="03"
                 sectorName={lang === "vi" ? "BÁO GIÁ" : "PRICING"}
                 lang={lang}
               >
@@ -391,6 +379,18 @@ export default function App() {
                 </Suspense>
               </StaggeredSection>
             </motion.div>
+
+            {/* Ready-made templates: the budget entry point, after the systems offer and its pricing */}
+              <StaggeredSection
+                id="app-templates-section"
+                sectorCode="04"
+                sectorName={lang === "vi" ? "MẪU WEBSITE CÓ SẴN" : "READY-MADE TEMPLATES"}
+                lang={lang}
+              >
+                <Suspense fallback={null}>
+                  <TemplatesShowcase lang={lang} />
+                </Suspense>
+              </StaggeredSection>
 
             {/* Process Timeline Section */}
               <motion.div

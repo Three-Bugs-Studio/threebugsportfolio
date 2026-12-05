@@ -62,11 +62,11 @@ export default function Hero({ lang }: HeroProps) {
         >
           {lang === "vi" ? (
             <>
-              Chúng tôi xây dựng <span className="md:block text-ink-muted">website và phần mềm.</span>
+              Chúng tôi xây dựng <span className="md:block text-ink-muted">hệ thống cho doanh nghiệp.</span>
             </>
           ) : (
             <>
-              We build websites <span className="md:block text-ink-muted">and custom software.</span>
+              We build complete <span className="md:block text-ink-muted">business systems.</span>
             </>
           )}
         </motion.h1>

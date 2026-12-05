@@ -3,38 +3,14 @@ import { Project, Service, ProcessStep, Value, TeamMember, TechItem, Testimonial
 export const SERVICES_DATA: Record<"vi" | "en", Service[]> = {
   vi: [
     {
-      id: "product_design",
-      title: "Thiết Kế Sản Phẩm",
-      description: "Chúng tôi thiết kế giao diện dễ sử dụng, rõ ràng và tập trung vào trải nghiệm thực tế của người dùng.",
-      details: [
-        "Xây dựng Bản đồ Trải nghiệm Người dùng",
-        "Thiết kế các bản mẫu thử nghiệm trực quan",
-        "Hệ thống thiết kế và bộ nhận diện thương hiệu",
-        "Đánh giá chất lượng giao diện và trải nghiệm"
-      ],
-      iconName: "PenTool"
-    },
-    {
-      id: "web_development",
-      title: "Phát Triển Website",
-      description: "Chúng tôi xây dựng các trang web tải nhanh, dễ tiếp cận trên mọi thiết bị và được tối ưu hóa tốt cho các công cụ tìm kiếm.",
-      details: [
-        "Tối ưu hóa cấu trúc chuẩn SEO",
-        "Thiết kế giao diện linh hoạt với Tailwind CSS",
-        "Kết xuất trang nhanh chóng từ máy chủ",
-        "Đảm bảo trang web dễ sử dụng cho mọi người"
-      ],
-      iconName: "Globe"
-    },
-    {
       id: "fullstack_engineering",
-      title: "Kỹ Thuật Full Stack & Backend (Golang / FastAPI / NestJS)",
-      description: "Chúng tôi xây dựng hệ thống máy chủ tốc độ cao bằng Golang, Python FastAPI và Node.js/NestJS, bảo mật doanh nghiệp và cơ sở dữ liệu chịu tải lớn.",
+      title: "Xây Dựng Hệ Thống Theo Yêu Cầu",
+      description: "Chúng tôi xây dựng trọn bộ hệ thống cho từng doanh nghiệp: ứng dụng web, trang quản trị, backend Golang / FastAPI / NestJS, cơ sở dữ liệu và máy chủ riêng.",
       details: [
-        "Lập trình Backend Golang, Python FastAPI & Node.js hiệu năng cao",
-        "Xây dựng cổng kết nối RESTful & GraphQL API chuẩn xác",
-        "Thiết kế cấu trúc cơ sở dữ liệu PostgreSQL / Supabase",
-        "Đóng gói ứng dụng bằng Docker và triển khai lên Cloud VPS"
+        "Hệ thống quản lý: bán hàng, đặt lịch, CRM, ERP, công cụ nội bộ",
+        "Trang quản trị và phân quyền nhiều tài khoản",
+        "Backend Golang, Python FastAPI & Node.js trên PostgreSQL / Supabase",
+        "Đóng gói Docker và triển khai lên máy chủ riêng (Cloud VPS)"
       ],
       iconName: "Database"
     },
@@ -49,6 +25,18 @@ export const SERVICES_DATA: Record<"vi" | "en", Service[]> = {
         "Kiến trúc gợi ý thông tin bảo mật"
       ],
       iconName: "Cpu"
+    },
+    {
+      id: "product_design",
+      title: "Thiết Kế Sản Phẩm",
+      description: "Chúng tôi thiết kế giao diện dễ sử dụng, rõ ràng và tập trung vào trải nghiệm thực tế của người dùng.",
+      details: [
+        "Xây dựng Bản đồ Trải nghiệm Người dùng",
+        "Thiết kế các bản mẫu thử nghiệm trực quan",
+        "Hệ thống thiết kế và bộ nhận diện thương hiệu",
+        "Đánh giá chất lượng giao diện và trải nghiệm"
+      ],
+      iconName: "PenTool"
     },
     {
       id: "technical_consulting",
@@ -73,42 +61,30 @@ export const SERVICES_DATA: Record<"vi" | "en", Service[]> = {
         "Bảo trì và vá lỗi bảo mật định kỳ"
       ],
       iconName: "Wrench"
+    },
+    {
+      id: "web_development",
+      title: "Phát Triển Website",
+      description: "Chúng tôi xây dựng các trang web tải nhanh, dễ tiếp cận trên mọi thiết bị và được tối ưu hóa tốt cho các công cụ tìm kiếm.",
+      details: [
+        "Tối ưu hóa cấu trúc chuẩn SEO",
+        "Thiết kế giao diện linh hoạt với Tailwind CSS",
+        "Kết xuất trang nhanh chóng từ máy chủ",
+        "Đảm bảo trang web dễ sử dụng cho mọi người"
+      ],
+      iconName: "Globe"
     }
   ],
   en: [
     {
-      id: "product_design",
-      title: "Product Design",
-      description: "We translate business needs into simple, intuitive user interfaces that emphasize clear layout and functional simplicity.",
-      details: [
-        "User Journey Mapping",
-        "Interactive Prototypes",
-        "Design Systems and Brand Identity",
-        "UI UX Auditing"
-      ],
-      iconName: "PenTool"
-    },
-    {
-      id: "web_development",
-      title: "Web Development",
-      description: "We build reliable and fast web applications optimized for search engines and performance.",
-      details: [
-        "SEO Friendly Architecture",
-        "Fluid Styling with Tailwind CSS",
-        "Static and Server Side Rendering",
-        "Accessibility Standards Compliance"
-      ],
-      iconName: "Globe"
-    },
-    {
       id: "fullstack_engineering",
-      title: "Full Stack & Modern Backend (Golang / FastAPI / NestJS)",
-      description: "We architect high-concurrency server backends using Golang, Python FastAPI, and Node.js/NestJS with enterprise-grade security and robust database performance.",
+      title: "Custom Business Systems",
+      description: "We build the whole system for each business: web app, admin panel, Golang / FastAPI / NestJS backend, database and its own servers.",
       details: [
-        "High-performance Golang, Python FastAPI & Node.js API development",
-        "Scalable REST and GraphQL API endpoints",
-        "Relational Database Schema Design",
-        "Dockerization and Cloud VPS Deployments"
+        "Management systems: sales, booking, CRM, ERP, internal tools",
+        "Admin panels with multi-account roles",
+        "Golang, Python FastAPI & Node.js backends on PostgreSQL / Supabase",
+        "Docker packaging and deployment to dedicated Cloud VPS"
       ],
       iconName: "Database"
     },
@@ -123,6 +99,18 @@ export const SERVICES_DATA: Record<"vi" | "en", Service[]> = {
         "Secure Prompt Frameworks"
       ],
       iconName: "Cpu"
+    },
+    {
+      id: "product_design",
+      title: "Product Design",
+      description: "We translate business needs into simple, intuitive user interfaces that emphasize clear layout and functional simplicity.",
+      details: [
+        "User Journey Mapping",
+        "Interactive Prototypes",
+        "Design Systems and Brand Identity",
+        "UI UX Auditing"
+      ],
+      iconName: "PenTool"
     },
     {
       id: "technical_consulting",
@@ -147,6 +135,18 @@ export const SERVICES_DATA: Record<"vi" | "en", Service[]> = {
         "Regular Framework Security Upgrades"
       ],
       iconName: "Wrench"
+    },
+    {
+      id: "web_development",
+      title: "Web Development",
+      description: "We build reliable and fast web applications optimized for search engines and performance.",
+      details: [
+        "SEO Friendly Architecture",
+        "Fluid Styling with Tailwind CSS",
+        "Static and Server Side Rendering",
+        "Accessibility Standards Compliance"
+      ],
+      iconName: "Globe"
     }
   ]
 };
@@ -423,7 +423,7 @@ export const PRICING_DATA: Record<"vi" | "en", PricingPlan[]> = {
     {
       id: "phase_2_fullstack",
       badge: "KHUYÊN DÙNG ★ // 3 PHASE",
-      name: "Website Bán Hàng & Đặt Lịch",
+      name: "Hệ Thống Bán Hàng & Đặt Lịch",
       tagline: "Website có trang quản trị cho doanh nghiệp, bán hàng online, đặt lịch, khóa học, bất động sản, du lịch.",
       priceVnd: "Từ 20 triệu",
       priceUsd: "Hệ thống đặt lịch thường khoảng 40 triệu",
@@ -573,7 +573,7 @@ export const PRICING_DATA: Record<"vi" | "en", PricingPlan[]> = {
     {
       id: "phase_2_fullstack",
       badge: "RECOMMENDED ★ // 3 PHASES",
-      name: "Online Store & Booking Website",
+      name: "Sales & Booking System",
       tagline: "Websites with an admin panel for businesses, online stores, bookings, courses, real estate and travel.",
       priceVnd: "From 20M VND",
       priceUsd: "≈ US$760 · a booking system is usually around 40M VND",
@@ -1278,15 +1278,15 @@ export const TRANSLATIONS = {
 
     heroTag: "THIẾT KẾ VÀ PHÁT TRIỂN WEBSITE CHUYÊN NGHIỆP",
     heroHeading: "Chúng Tôi Xây Dựng Website và Phần Mềm",
-    heroDesc: "Three Bugs Studio là đội ngũ gồm 5 thành viên lập trình viên & thiết kế chuyên nghiệp làm việc từ xa (100% Remote-First), sẵn sàng tiếp nhận các dự án trong nước lẫn quốc tế, chuyên xây dựng website chất lượng cao, vận hành ổn định và tối ưu hiệu năng.",
+    heroDesc: "Three Bugs Studio xây dựng hệ thống phần mềm đầy đủ cho từng doanh nghiệp: ứng dụng web, trang quản trị, backend, máy chủ và bảo trì sau bàn giao. Mỗi khách hàng có một hệ thống riêng, do đội ngũ 5 kỹ sư & thiết kế làm việc từ xa (100% Remote-First) của chúng tôi làm từ đầu đến cuối.",
     heroExplore: "Khám Phá Các Dự Án",
     heroRecentWork: "Dự án thực tế",
     heroPillars: "Trụ Cột Thiết Kế",
     heroPillarsDesc: "Mọi trang web tốt đều cần giao diện dễ nhìn, mã nguồn tối ưu và tốc độ tải trang nhanh chóng.",
 
     aboutLabel: "CHÂN DUNG STUDIO",
-    aboutHeading: "Lập trình thực tế để đưa ý tưởng kinh doanh của bạn lên internet.",
-    aboutBody1: "Tại Three Bugs Studio, chúng tôi tập trung xây dựng trang web hoạt động ổn định và lâu dài. Thay vì làm các giải pháp tạm thời, chúng tôi đầu tư vào cơ sở dữ liệu gọn gàng và mã nguồn tối ưu để trang web của bạn chạy mượt mà, ổn định.",
+    aboutHeading: "Lập trình thực tế để vận hành hệ thống kinh doanh của bạn.",
+    aboutBody1: "Tại Three Bugs Studio, chúng tôi tập trung xây dựng hệ thống hoạt động ổn định và lâu dài. Thay vì làm các giải pháp tạm thời, chúng tôi đầu tư vào cơ sở dữ liệu gọn gàng và mã nguồn tối ưu để hệ thống của bạn chạy mượt mà, ổn định.",
     aboutBody2: "Bạn sẽ làm việc trực tiếp với những lập trình viên trực tiếp xây dựng sản phẩm của bạn. Điều này giúp đẩy nhanh tiến độ bàn giao, giảm thiểu hiểu lầm và đảm bảo sản phẩm đúng như mong đợi.",
     aboutStatProjects: "Dự án hoàn thành",
     aboutStatLines: "Dòng mã tối ưu",
@@ -1336,7 +1336,7 @@ export const TRANSLATIONS = {
     contactFieldMessage: "Chi tiết yêu cầu của bạn",
     contactBudgetValue: "Từ 1,5 triệu",
     contactBudgetRange1: "Gói 1: Website Giới Thiệu (Từ 5 triệu)",
-    contactBudgetRange2: "Gói 2: Website Bán Hàng & Đặt Lịch (Từ 20 triệu)",
+    contactBudgetRange2: "Gói 2: Hệ Thống Bán Hàng & Đặt Lịch (Từ 20 triệu)",
     contactBudgetRange3: "Gói 3: Hệ Thống & App Theo Yêu Cầu (Báo giá theo yêu cầu)",
     contactBudgetConversionLabel: "Tư vấn & báo giá chi tiết trực tiếp qua Zalo / Hotline",
     contactSendBtn: "GỬI THÔNG TIN YÊU CẦU",
@@ -1366,16 +1366,16 @@ export const TRANSLATIONS = {
 
     heroTag: "SOFTWARE DESIGN AND ENGINEERING",
     heroHeading: "We build stable and fast web applications.",
-    heroDesc: "Three Bugs Studio is a 100% remote-first team of 5 specialized developers & designers partnering with domestic and global clients to craft clean, fast, and durable digital products.",
+    heroDesc: "Three Bugs Studio builds complete software systems for each business: web app, admin panel, backend, servers and aftercare. Every client gets a system of their own, built end to end by our 100% remote-first team of 5 engineers & designers.",
     heroExplore: "Explore Selected Work",
     heroRecentWork: "Recent Work",
     heroPillars: "Design Pillars",
     heroPillarsDesc: "Every great product starts with clean architecture, minimalist code, and high end visual layout alignment.",
 
     aboutLabel: "THE STUDIO PORTRAIT",
-    aboutHeading: "Practical coding to launch your business online.",
-    aboutBody1: "At Three Bugs Studio, we build software that lasts. Instead of temporary workarounds, we focus on organized database setups and optimal code to keep your website running smoothly at all times.",
-    aboutBody2: "You will communicate directly with the programmers building your site. This speeds up delivery, avoids misunderstandings, and guarantees your project meets your exact expectations.",
+    aboutHeading: "Practical engineering to run your business systems.",
+    aboutBody1: "At Three Bugs Studio, we build software that lasts. Instead of temporary workarounds, we focus on organized database setups and optimal code to keep your system running smoothly at all times.",
+    aboutBody2: "You will communicate directly with the programmers building your system. This speeds up delivery, avoids misunderstandings, and guarantees your project meets your exact expectations.",
     aboutStatProjects: "Projects Shipped",
     aboutStatLines: "Lines of Clean Code",
     aboutStatCoffee: "Focused Work Hours",
@@ -1424,7 +1424,7 @@ export const TRANSLATIONS = {
     contactFieldMessage: "Project Requirements",
     contactBudgetValue: "From 1.5M VND",
     contactBudgetRange1: "Package 1: Company Website (From 5M VND)",
-    contactBudgetRange2: "Package 2: Store & Booking Website (From 20M VND)",
+    contactBudgetRange2: "Package 2: Sales & Booking System (From 20M VND)",
     contactBudgetRange3: "Package 3: Custom Systems & Apps (Quoted per project)",
     contactBudgetConversionLabel: "Direct project consultation via Zalo / Hotline",
     contactSendBtn: "SEND PROJECT INQUIRY",

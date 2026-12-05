@@ -94,7 +94,7 @@ export default function Contact({ lang }: ContactProps) {
     },
     {
       badge: lang === "vi" ? "GÓI 02" : "PLAN 02",
-      title: lang === "vi" ? "Website Bán Hàng & Đặt Lịch" : "Store & Booking Website",
+      title: lang === "vi" ? "Hệ Thống Bán Hàng & Đặt Lịch" : "Sales & Booking System",
       quote: lang === "vi" ? "Từ 20 triệu" : "From 20M VND",
       desc: lang === "vi" ? "Có trang quản trị, bán hàng / đặt lịch / khóa học, giao trong 3 - 6 tuần." : "Admin panel plus shop, bookings or courses, delivered in 3 - 6 weeks.",
     },

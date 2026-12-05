@@ -110,7 +110,11 @@ function PlanCard({ plan, lang, onSelect }: { plan: PricingPlan; lang: "vi" | "e
 export default function Pricing({ lang }: PricingProps) {
   const vi = lang === "vi";
   const plans = PRICING_DATA[lang];
-  const projectPlans = plans.filter((p) => p.pricingType !== "hourly");
+  // Systems first, simple websites and templates last (the studio leads with full systems).
+  const ORDER = ["phase_2_fullstack", "phase_3_enterprise", "phase_1_mvp", "template_landing"];
+  const projectPlans = plans
+    .filter((p) => p.pricingType !== "hourly")
+    .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const hourly = plans.find((p) => p.pricingType === "hourly");
   const milestones = vi
     ? [["30%", "Chốt yêu cầu và thiết kế"], ["40%", "Bản chạy thử"], ["30%", "Bàn giao và bảo hành"]]
