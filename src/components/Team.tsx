@@ -3,49 +3,30 @@ import { TEAM_DATA, TRANSLATIONS } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   UsersIcon, 
-  CheckDoubleIcon, 
   ArrowUpRightIcon, 
   CloseIcon 
 } from "./ui/MajesticIcon";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiZalo } from "react-icons/si";
 import { TeamMember } from "../types";
 import TeamPortrait from "./TeamPortrait";
-import Logo from "./Logo";
-import AnimIcon from "./ui/AnimIcon";
 
 interface TeamProps {
   lang: "vi" | "en";
-}
-
-// Decorative barcode derived from the name, so each card's code is stable across renders.
-function Barcode({ seed, className }: { seed: string; className?: string }) {
-  let x = 0;
-  const bars = [...seed].map((ch, i) => {
-    const c = ch.charCodeAt(0);
-    const w = 1 + (c % 3);
-    const bar = <rect key={i} x={x} width={w} height={24} />;
-    x += w + 1 + ((c >> 2) % 2);
-    return bar;
-  });
-  return (
-    <svg viewBox={`0 0 ${x} 24`} preserveAspectRatio="none" aria-hidden="true" fill="currentColor" className={className}>
-      {bars}
-    </svg>
-  );
 }
 
 export default function Team({ lang }: TeamProps) {
   const t = TRANSLATIONS[lang];
   const teamList = TEAM_DATA[lang];
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+  const [pointed, setPointed] = useState<string | null>(null);
 
-  // Codename and meaning per member; portraits live in TeamPortrait. Thu Tran is the only woman on the team.
+  // Codename and meaning per member; portraits live in TeamPortrait. Minh Thu is the only woman on the team.
   const CHAR: Record<string, { codename: string; klass: { vi: string; en: string }; meaning: { vi: string; en: string } }> = {
     "Duong Phu Dong": {
       codename: "VANGUARD", klass: { vi: "Người dẫn đường", en: "Pathfinder" },
       meaning: { vi: "Tầm nhìn & dẫn đường: chốt hướng đi của sản phẩm và kiến trúc cho cả đội.", en: "Vision & direction: setting the course for the product and its architecture." },
     },
-    "Thu Tran": {
+    "Minh Thu": {
       codename: "PRISM", klass: { vi: "Nhà thiết kế ánh sáng", en: "Light designer" },
       meaning: { vi: "Màu sắc, bố cục & cân bằng: thiết kế đẹp và sổ sách minh bạch đều cần sự hài hòa.", en: "Colour, composition & balance: good design and clean books both need harmony." },
     },
@@ -65,23 +46,15 @@ export default function Team({ lang }: TeamProps) {
       codename: "LINK", klass: { vi: "Cầu nối khách hàng", en: "Client link" },
       meaning: { vi: "Cây cầu kết nối: đưa khách hàng đến với studio một cách nhẹ nhàng, rõ ràng.", en: "A connecting bridge: bringing clients and the studio together, calmly and clearly." },
     },
+    "Minh Duc": {
+      codename: "BEACON", klass: { vi: "Ngọn đèn dẫn lối", en: "Beacon" },
+      meaning: { vi: "Ánh đèn chào đón: lắng nghe khách hàng và soi rõ con đường triển khai.", en: "A welcoming light: listening to clients and lighting up the road ahead." },
+    },
     "Do Khang": {
       codename: "RELAY", klass: { vi: "Người tiếp sức", en: "Relay" },
       meaning: { vi: "Tiếp nối liền mạch: nhận yêu cầu và giữ liên lạc với khách hàng suốt dự án.", en: "A seamless hand-off: taking requests and keeping clients in the loop throughout the project." },
     },
   };
-
-  // Bento rows by function; anyone not listed falls into a final row so nobody disappears.
-  const GROUPS: { key: string; vi: string; en: string; names: string[] }[] = [
-    { key: "lead", vi: "BAN ĐIỀU HÀNH", en: "LEADERSHIP", names: ["Duong Phu Dong", "Thu Tran"] },
-    { key: "eng", vi: "KỸ SƯ", en: "ENGINEERING", names: ["Huynh Quang Dong", "Ho Quang Huy", "Hao Vu"] },
-    { key: "client", vi: "CLIENT RELATIONS", en: "CLIENT RELATIONS", names: ["Hoang Do", "Do Khang"] },
-  ];
-  const groupedNames = new Set(GROUPS.flatMap((g) => g.names));
-  const leftovers = teamList.filter((m) => !groupedNames.has(m.name)).map((m) => m.name);
-  const rows = leftovers.length
-    ? [...GROUPS, { key: "more", vi: "THÀNH VIÊN", en: "MEMBERS", names: leftovers }]
-    : GROUPS;
 
   // Keyboard Escape listener & body scroll lock for member modal
   useEffect(() => {
@@ -110,28 +83,6 @@ export default function Team({ lang }: TeamProps) {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { y: 30, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-  };
-
   return (
     <section id="team" className="py-16 md:py-20 bg-canvas border-t border-line relative overflow-hidden">
       {/* Background Tech Grid */}
@@ -139,161 +90,81 @@ export default function Team({ lang }: TeamProps) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-brand-ink font-semibold flex items-center gap-2">
-                <UsersIcon size={14} className="w-3.5 h-3.5" />
-                {t.teamLabel}
-              </span>
-              <span className="h-[1px] w-12 bg-brand-orange/40" />
-            </div>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-tight text-ink leading-tight">
-              {lang === "vi" ? "Đội Ngũ Three Bugs Studio" : "The Three Bugs Studio Team"}
-            </h2>
+        <div className="max-w-2xl mx-auto">
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-brand-ink font-semibold flex items-center gap-2 mb-6">
+            <UsersIcon size={14} className="w-3.5 h-3.5" />
+            {t.teamLabel}
+          </span>
+          <h2 className="font-display font-semibold text-4xl md:text-6xl tracking-tight leading-[1.1] text-ink">
+            <span className="block text-ink-muted">{lang === "vi" ? "Những con người" : "The humans"}</span>
+            {lang === "vi" ? "đằng sau hệ thống" : "behind the systems"}
+          </h2>
+
+          <div className="mt-8 space-y-5 text-base text-ink-muted font-light leading-relaxed">
+            <p>
+              {lang === "vi"
+                ? "Làm hệ thống qua nhiều tầng trung gian thường chậm: yêu cầu bị truyền sai, tiến độ khó nắm, và thứ nhận về không đúng cách bạn vận hành."
+                : "Building a system through layers of middlemen is slow: requirements get lost, progress is hard to follow, and what you receive does not match how you work."}
+            </p>
+            <p>
+              {lang === "vi"
+                ? "Three Bugs Studio là đội nhỏ làm việc trực tiếp với bạn: 5 thành viên nòng cốt tại TP.HCM, cùng 3 chuyên viên Client Relations đồng hành từ tư vấn đến bảo trì."
+                : "Three Bugs Studio is a small team that works with you directly: 5 core members in Ho Chi Minh City, plus 3 Client Relations leads from first call to aftercare."}
+            </p>
           </div>
 
-          <p className="font-sans text-xs md:text-sm text-ink-muted max-w-md font-light leading-relaxed">
-            {lang === "vi"
-              ? "5 kỹ sư & thiết kế tại TP.HCM với kinh nghiệm thực chiến dự án doanh nghiệp (RMIT Showcase), cùng 2 chuyên viên Client Relations đồng hành với khách hàng từ tư vấn đến bảo trì."
-              : "5 in-house engineers & designers in Ho Chi Minh City with enterprise showcase experience (RMIT Vietnam), plus 2 Client Relations leads who guide you from first call to aftercare."}
+          {/* Overlapping avatar stack: each one opens that member's profile */}
+          <ul className="mt-10 flex flex-wrap pl-3">
+            {teamList.map((member) => (
+              <li key={member.name} className="-ml-3 relative hover:z-10 focus-within:z-10">
+                <button
+                  type="button"
+                  onClick={() => setSelectedMember(member)}
+                  onMouseEnter={() => setPointed(member.name)}
+                  onMouseLeave={() => setPointed(null)}
+                  onFocus={() => setPointed(member.name)}
+                  onBlur={() => setPointed(null)}
+                  aria-label={`${member.name} - ${member.role} (${lang === "vi" ? "Nhấn để xem chi tiết" : "Click to view profile"})`}
+                  className="relative block w-16 h-16 rounded-full border-2 border-canvas ring-1 ring-brand-orange/60 bg-surface cursor-pointer interactive focus-terminal transition-transform duration-300 hover:-translate-y-1.5 hover:ring-2 hover:ring-brand-orange focus-visible:-translate-y-1.5"
+                >
+                  <TeamPortrait
+                    name={member.name}
+                    color={member.colorTag?.hex || "#FF6A00"}
+                    title=""
+                    className="block w-full h-full rounded-full"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+            {pointed ? (
+              <>
+                <span className="text-ink">{pointed}</span>
+                {CHAR[pointed] && <span className="text-brand-ink"> · {CHAR[pointed].codename}</span>}
+              </>
+            ) : lang === "vi" ? "Bấm vào ảnh để xem hồ sơ" : "Select a face to view the profile"}
           </p>
-        </div>
 
-        {/* Studio Technical Guarantee Badges */}
-        <div className="flex flex-wrap items-center gap-3 mb-10 pb-6 border-b border-line">
-          <div className="flex items-center gap-2 bg-surface border border-line px-3.5 py-1.5 rounded-sm font-mono text-xs text-ink">
-            <CheckDoubleIcon size={12} className="w-3 h-3 text-brand-ink" />
-            <span>100% IN-HOUSE ENGINEERS</span>
+          <div className="mt-10 flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={handleScrollToContact}
+              className="btn-stacked font-mono text-xs uppercase tracking-widest px-6 py-4 bg-brand-orange text-[#090909] font-bold inline-flex items-center justify-center gap-2 interactive focus-terminal cursor-pointer"
+            >
+              {lang === "vi" ? "Đặt lịch tư vấn" : "Book a call"}
+              <ArrowUpRightIcon size={14} className="w-3.5 h-3.5" />
+            </button>
+            <a
+              href="https://zalo.me/0392996307"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-stacked font-mono text-xs uppercase tracking-widest px-6 py-4 border border-line text-ink inline-flex items-center justify-center gap-2 interactive focus-terminal"
+            >
+              <SiZalo className="w-3.5 h-3.5" />
+              {lang === "vi" ? "Chat Zalo" : "Chat on Zalo"}
+            </a>
           </div>
-          <div className="flex items-center gap-2 bg-surface border border-line px-3.5 py-1.5 rounded-sm font-mono text-xs text-ink">
-            <CheckDoubleIcon size={12} className="w-3 h-3 text-brand-ink" />
-            <span>RMIT ENTERPRISE SHOWCASE CREDENTIALS</span>
-          </div>
-          <div className="flex items-center gap-2 bg-surface border border-line px-3.5 py-1.5 rounded-sm font-mono text-xs text-ink">
-            <CheckDoubleIcon size={12} className="w-3 h-3 text-brand-ink" />
-            <span>STUDIO FINANCIAL TRANSPARENCY</span>
-          </div>
-        </div>
-
-        {/* Team rows grouped by function (bento); hovering one card dims the rest (see .team-focus in index.css) */}
-        <div className="team-focus space-y-12">
-        {rows.map((group, groupIdx) => (
-        <div key={group.key}>
-          <div className="flex items-center gap-3 mb-5 font-mono text-xs uppercase tracking-[0.3em]">
-            <span className="text-brand-ink font-semibold">0{groupIdx + 1}</span>
-            <span className="text-ink">{lang === "vi" ? group.vi : group.en}</span>
-            <span className="h-[1px] flex-1 bg-line" />
-          </div>
-        <motion.div
-          className="grid grid-cols-2 gap-4 sm:flex sm:flex-wrap sm:gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          {teamList.filter((m) => group.names.includes(m.name)).map((member) => {
-            const idx = teamList.indexOf(member);
-            const art = CHAR[member.name];
-            const colorHex = member.colorTag?.hex || "#FF6A00";
-            const open = () => setSelectedMember(member);
-            const onKey = (e: React.KeyboardEvent) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                open();
-              }
-            };
-
-            // ID badge: orange frame, dark inner panel in both themes like a real card.
-            return (
-              <motion.div
-                key={member.name}
-                tabIndex={0}
-                role="button"
-                aria-label={`${member.name} - ${member.role} (${lang === "vi" ? "Nhấn để xem chi tiết" : "Click to view profile"})`}
-                variants={cardVariants}
-                onClick={open}
-                onKeyDown={onKey}
-                className="team-card-item id-badge group relative sm:w-[240px] cursor-pointer interactive outline-none rounded-[18px] bg-brand-orange p-[5px] shadow-[0_12px_32px_-12px_rgba(255,106,0,0.55)] transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="relative h-full rounded-[14px] bg-[#0c0c0c] text-[#f2f2f2] px-2.5 sm:px-3 pt-4 pb-3 flex flex-col overflow-hidden">
-                  {/* Lanyard slot */}
-                  <span aria-hidden="true" className="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-[#1d1d1d] border border-white/10" />
-
-                  {/* Issuer header: logo between two barcode blocks */}
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <Barcode seed={member.name.slice(0, 6)} className="h-7 w-4 sm:w-6 text-white/40" />
-                    <Logo className="h-8 sm:h-10 text-white!" />
-                    <Barcode seed={member.name.slice(-6)} className="h-7 w-4 sm:w-6 text-white/40" />
-                  </div>
-
-                  {/* Photo window with chamfered top corners */}
-                  <div className="relative mt-3 p-px bg-brand-orange/70 [clip-path:polygon(10px_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%,0_10px)]">
-                    <div className="overflow-hidden bg-[#1a1a1a] [clip-path:polygon(10px_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%,0_10px)]">
-                      <TeamPortrait
-                        name={member.name}
-                        color={colorHex}
-                        title={`${lang === "vi" ? "Chân dung minh họa" : "Illustrated portrait of"} ${member.name}`}
-                        className="block w-full aspect-[94/131] transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Name, ID number, codename, chip */}
-                  <div className="mt-3 flex items-start gap-2">
-                    <div className="min-w-0 flex-1 text-center">
-                      <p className="font-display font-bold text-sm sm:text-base leading-tight [text-wrap:balance]">{member.name}</p>
-                      <p className="font-mono text-xs tracking-widest text-white/60 mt-0.5">
-                        {lang === "vi" ? "MÃ SỐ" : "ID"} 3B-0{idx + 1}
-                      </p>
-                      <span aria-hidden="true" className="block h-px bg-brand-orange/80 my-1.5" />
-                      {art && <p className="font-mono font-bold text-xs sm:text-sm tracking-[0.18em] text-[#FF6A00] truncate">{art.codename}</p>}
-                    </div>
-                    {/* Gold contact chip */}
-                    <span aria-hidden="true" className="mt-1 shrink-0 w-6 h-7 sm:w-7 sm:h-8 rounded-[4px] bg-gradient-to-br from-[#f1d27a] via-[#c9992f] to-[#8a6a1f] grid grid-cols-2 gap-px p-[3px] opacity-90">
-                      <span className="border border-black/30 rounded-[1px]" />
-                      <span className="border border-black/30 rounded-[1px]" />
-                      <span className="border border-black/30 rounded-[1px]" />
-                      <span className="border border-black/30 rounded-[1px]" />
-                    </span>
-                  </div>
-
-                  {/* Footer barcode + glow bar */}
-                  <Barcode seed={member.name + idx} className="mt-2 h-3 w-16 text-white/35" />
-                  <span aria-hidden="true" className="mx-auto mt-2 block h-1 w-1/2 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.6)]" />
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-        </div>
-        ))}
-        </div>
-
-        {/* Team CTA Box */}
-        <div className="mt-16 bg-surface/90 border border-line p-6 md:p-8  flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
-          <div className="flex items-center gap-4 relative z-10">
-            <div className="receptionist-anim-icon-container w-14 h-14  bg-canvas border border-line p-1.5 shrink-0 flex items-center justify-center">
-              <AnimIcon name="contact" title={lang === "vi" ? "Liên hệ đội ngũ" : "Contact the team"} className="w-full h-full" />
-            </div>
-            <div>
-              <h3 className="font-display font-bold text-lg md:text-xl text-ink leading-snug">
-                {lang === "vi" ? "Sẵn Sàng Đồng Hành Cùng Dự Án Của Bạn" : "Ready to Onboard Your Next Project"}
-              </h3>
-              <p className="font-sans text-xs text-ink-muted font-light mt-1">
-                {lang === "vi" ? "Trao đổi kỹ thuật 1-1 trực tiếp với lập trình viên phụ trách." : "Direct 1-on-1 technical consultation with lead engineers."}
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={handleScrollToContact}
-            className="btn-stacked font-mono text-xs uppercase tracking-widest px-6 py-3.5 bg-brand-orange text-[#090909] font-bold rounded-sm inline-flex items-center gap-2 group shrink-0 interactive hover:bg-white hover:text-black transition-colors"
-          >
-            <span>{lang === "vi" ? "NHẬN TƯ VẤN TRỰC TIẾP" : "DIRECT CONSULTATION"}</span>
-            <ArrowUpRightIcon size={14} className="w-3.5 h-3.5" />
-          </button>
         </div>
 
         {/* Member Profile Detail Drawer Modal */}
@@ -388,8 +259,8 @@ export default function Team({ lang }: TeamProps) {
                   </div>
                 )}
 
-                {/* Studio Financial Operations Box for Thu Tran */}
-                {selectedMember.name === "Thu Tran" && (
+                {/* Studio Financial Operations Box for Minh Thu */}
+                {selectedMember.name === "Minh Thu" && (
                   <div className="mb-6 p-3.5  bg-purple-950/20 border border-purple-500/30">
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="font-mono text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">

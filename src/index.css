@@ -112,8 +112,7 @@ html.light .price-header-icon-container,
 html.light .receptionist-anim-icon-container,
 html.light .customer-review-anim-container,
 html.light .faq-anim-icon-container,
-html.light .faq-item-box,
-html.light .team-card-item:not(.id-badge) {
+html.light .faq-item-box {
   background-color: #FFFFFF !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
@@ -256,8 +255,7 @@ html.light #card-nav-theme-btn:hover {
 /* Light Theme Card Depth & Border Contrast Enhancements */
 html.light .pricing-card-left,
 html.light .pricing-card-right,
-html.light .faq-item-box,
-html.light .team-card-item:not(.id-badge) {
+html.light .faq-item-box {
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08) !important;
   border-color: rgba(15, 23, 42, 0.14) !important;
 }
@@ -805,14 +803,6 @@ html.light .card-brutalist:hover {
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
-}
-
-/* Team focus effect: when one card is hovered or keyboard-focused, the others step back */
-.team-focus:has(.team-card-item:hover) .team-card-item:not(:hover),
-.team-focus:has(.team-card-item:focus-visible) .team-card-item:not(:focus-visible) {
-  /* !important: Motion leaves opacity/filter as inline styles after the entrance animation */
-  opacity: 0.45 !important;
-  filter: blur(1.5px) saturate(0.6) !important;
 }
 
 /* Team member index and badge in the member's colour (--tag); darkened in light mode to keep 4.5:1 */

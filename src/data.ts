@@ -670,8 +670,28 @@ export const PRICING_DATA: Record<"vi" | "en", PricingPlan[]> = {
 export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
   vi: [
     {
+      name: "Minh Thu",
+      role: "Co-Founder & Kế Toán",
+      bio: "Đồng sáng lập studio, chuyên gia thiết kế giao diện hiện đại kiêm phụ trách quản trị vận hành và quản lý sổ sách tài chính nội bộ cho Three Bugs Studio. Cô đảm bảo tính minh bạch về thu chi dự án, tối ưu hóa dòng tiền và kiến tạo trải nghiệm người dùng tinh tế.",
+      specialties: ["Thiết kế UI/UX", "Quản lý Sổ sách Tài chính", "Vận hành Studio", "Hệ thống Thiết kế"],
+      socials: {
+        github: "https://github.com/mthutt"
+      },
+      colorTag: {
+        name: "Neon Violet",
+        hex: "#A855F7",
+        badgeClass: "bg-[#A855F7]/15 text-[#C084FC] border-[#A855F7]/40",
+        glowClass: "border-[#A855F7]/40 shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+        borderHex: "#A855F7"
+      },
+      diagramRole: "UI/UX & STUDIO FINANCIAL OPERATIONS",
+      nodeId: "node_thutran",
+      connectsTo: ["node_hohuy", "node_haovu"],
+      highlightBadge: "SỔ SÁCH & TÀI CHÍNH"
+    },
+    {
       name: "Duong Phu Dong",
-      role: "Founder & Trưởng nhóm Dự án Doanh nghiệp",
+      role: "Founder Studio",
       bio: "Sáng lập Three Bugs Studio với kinh nghiệm dày dặn trong quản trị và trực tiếp hoàn thành các dự án phần mềm cho doanh nghiệp (nổi bật là dự án Project Luvcraft cho Project Pluto trên RMIT Showcase). Anh chịu trách nhiệm quản lý tổng thể, đặc tả kiến trúc kỹ thuật và cam kết chất lượng bàn giao; tại H1T MICRO, anh là Solution Architect kiêm Backend Engineer (Golang, Supabase, VPS).",
       specialties: ["Solution Architecture", "Backend Golang", "Quản lý Dự án Doanh nghiệp", "RMIT Enterprise Showcase"],
       socials: {
@@ -692,28 +712,52 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
       highlightBadge: "RMIT SHOWCASE"
     },
     {
-      name: "Thu Tran",
-      role: "Co-Founder, Thiết kế UI/UX & Quản lý Sổ sách Studio",
-      bio: "Đồng sáng lập studio, chuyên gia thiết kế giao diện hiện đại kiêm phụ trách quản trị vận hành và quản lý sổ sách tài chính nội bộ cho Three Bugs Studio. Cô đảm bảo tính minh bạch về thu chi dự án, tối ưu hóa dòng tiền và kiến tạo trải nghiệm người dùng tinh tế.",
-      specialties: ["Thiết kế UI/UX", "Quản lý Sổ sách Tài chính", "Vận hành Studio", "Hệ thống Thiết kế"],
+      name: "Ho Quang Huy",
+      role: "Full-stack Developer",
+      bio: "Kỹ sư đám mây và lập trình viên Full Stack với kinh nghiệm thực chiến phát triển giải pháp doanh nghiệp trên RMIT Showcase (Project Luvcraft). Anh phụ trách kiến trúc vi dịch vụ (FastAPI, RabbitMQ, Celery), Docker container hóa, cơ sở dữ liệu PostgreSQL và hạ tầng CI/CD chịu tải cao.",
+      specialties: ["Kiến trúc DevOps & Docker", "Backend FastAPI & Python", "Hệ thống Microservice", "Cơ sở dữ liệu PostgreSQL"],
       socials: {
-        github: "https://github.com/mthutt"
+        github: "https://github.com/HoHuy2402"
       },
       colorTag: {
-        name: "Neon Violet",
-        hex: "#A855F7",
-        badgeClass: "bg-[#A855F7]/15 text-[#C084FC] border-[#A855F7]/40",
-        glowClass: "border-[#A855F7]/40 shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-        borderHex: "#A855F7"
+        name: "Emerald Mint",
+        hex: "#10B981",
+        badgeClass: "bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40",
+        glowClass: "border-[#10B981]/40 shadow-[0_0_20px_rgba(16,185,129,0.25)]",
+        borderHex: "#10B981"
       },
-      diagramRole: "UI/UX & STUDIO FINANCIAL OPERATIONS",
-      nodeId: "node_thutran",
-      connectsTo: ["node_hohuy", "node_haovu"],
-      highlightBadge: "SỔ SÁCH & TÀI CHÍNH"
+      diagramRole: "FULL-STACK DEVELOPMENT",
+      nodeId: "node_hohuy",
+      connectsTo: ["node_hoangdong"],
+      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
+      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
+      highlightBadge: "RMIT SHOWCASE"
+    },
+    {
+      name: "Hao Vu",
+      role: "Full-stack Developer",
+      bio: "Kỹ sư chuyên sâu về lập trình backend Golang & Node.js, API bảo mật và tối ưu dữ liệu quy mô doanh nghiệp trên RMIT Showcase (Project Luvcraft). Anh thiết kế lược đồ cơ sở dữ liệu tối ưu, phân quyền đa tài khoản RBAC và các pipeline dữ liệu; tại H1T MICRO, anh phụ trách toàn bộ Frontend với Next.js.",
+      specialties: ["Lập trình Backend Golang", "Frontend Next.js", "Tối ưu hóa CSDL", "Bảo mật & Phân quyền RBAC"],
+      socials: {
+        github: "https://github.com/haovu310"
+      },
+      colorTag: {
+        name: "Rose Crimson",
+        hex: "#F43F5E",
+        badgeClass: "bg-[#F43F5E]/15 text-[#FB7185] border-[#F43F5E]/40",
+        glowClass: "border-[#F43F5E]/40 shadow-[0_0_20px_rgba(244,63,94,0.25)]",
+        borderHex: "#F43F5E"
+      },
+      diagramRole: "FULL-STACK DEVELOPMENT",
+      nodeId: "node_haovu",
+      connectsTo: ["node_hohuy"],
+      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
+      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
+      highlightBadge: "RMIT SHOWCASE"
     },
     {
       name: "Huynh Quang Dong",
-      role: "Scrum Master & Kiểm thử QA Doanh nghiệp",
+      role: "Scrum Master & Tester",
       bio: "Chuyên gia điều phối Agile Scrum và kiểm thử chất lượng phần mềm với bề dày kinh nghiệm thực thi dự án doanh nghiệp thực tế (Project Luvcraft trên RMIT Showcase). Anh đảm bảo mọi tính năng được kiểm định chặt chẽ, luồng người dùng không lỗi và quy trình bàn giao đạt chuẩn.",
       specialties: ["Kiểm thử Phần mềm QA", "Scrum Master Agile", "Kiểm thử Chịu tải", "Đảm bảo Chất lượng"],
       socials: {
@@ -734,52 +778,8 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
       highlightBadge: "RMIT SHOWCASE"
     },
     {
-      name: "Ho Quang Huy",
-      role: "Kỹ sư DevOps & Full Stack (FastAPI / Node.js) Doanh nghiệp",
-      bio: "Kỹ sư đám mây và lập trình viên Full Stack với kinh nghiệm thực chiến phát triển giải pháp doanh nghiệp trên RMIT Showcase (Project Luvcraft). Anh phụ trách kiến trúc vi dịch vụ (FastAPI, RabbitMQ, Celery), Docker container hóa, cơ sở dữ liệu PostgreSQL và hạ tầng CI/CD chịu tải cao.",
-      specialties: ["Kiến trúc DevOps & Docker", "Backend FastAPI & Python", "Hệ thống Microservice", "Cơ sở dữ liệu PostgreSQL"],
-      socials: {
-        github: "https://github.com/HoHuy2402"
-      },
-      colorTag: {
-        name: "Emerald Mint",
-        hex: "#10B981",
-        badgeClass: "bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40",
-        glowClass: "border-[#10B981]/40 shadow-[0_0_20px_rgba(16,185,129,0.25)]",
-        borderHex: "#10B981"
-      },
-      diagramRole: "DEVOPS & FASTAPI FULLSTACK PIPELINE",
-      nodeId: "node_hohuy",
-      connectsTo: ["node_hoangdong"],
-      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
-      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
-      highlightBadge: "RMIT SHOWCASE"
-    },
-    {
-      name: "Hao Vu",
-      role: "Kỹ sư Backend Golang & Cơ sở dữ liệu Doanh nghiệp",
-      bio: "Kỹ sư chuyên sâu về lập trình backend Golang & Node.js, API bảo mật và tối ưu dữ liệu quy mô doanh nghiệp trên RMIT Showcase (Project Luvcraft). Anh thiết kế lược đồ cơ sở dữ liệu tối ưu, phân quyền đa tài khoản RBAC và các pipeline dữ liệu; tại H1T MICRO, anh phụ trách toàn bộ Frontend với Next.js.",
-      specialties: ["Lập trình Backend Golang", "Frontend Next.js", "Tối ưu hóa CSDL", "Bảo mật & Phân quyền RBAC"],
-      socials: {
-        github: "https://github.com/haovu310"
-      },
-      colorTag: {
-        name: "Rose Crimson",
-        hex: "#F43F5E",
-        badgeClass: "bg-[#F43F5E]/15 text-[#FB7185] border-[#F43F5E]/40",
-        glowClass: "border-[#F43F5E]/40 shadow-[0_0_20px_rgba(244,63,94,0.25)]",
-        borderHex: "#F43F5E"
-      },
-      diagramRole: "GOLANG BACKEND & DATABASE ARCHITECT",
-      nodeId: "node_haovu",
-      connectsTo: ["node_hohuy"],
-      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
-      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
-      highlightBadge: "RMIT SHOWCASE"
-    },
-    {
       name: "Hoang Do",
-      role: "Client Relations · Tư vấn báo giá & Bảo trì",
+      role: "Khách Hàng & Tư Vấn",
       bio: "Đầu mối chăm sóc khách hàng của Three Bugs Studio. Anh tiếp nhận yêu cầu, tư vấn gói dịch vụ và lập dự toán chi phí minh bạch, đồng thời là người phụ trách gói Bảo Trì Theo Giờ sau bàn giao. Liên hệ trực tiếp: 0392.996.307 (Zalo).",
       specialties: ["Tư vấn & Báo giá", "Chăm sóc khách hàng", "Điều phối Bảo trì", "Lập phạm vi dự án"],
       socials: {},
@@ -796,7 +796,7 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
     },
     {
       name: "Do Khang",
-      role: "Client Relations · Tư vấn & Chăm sóc khách hàng",
+      role: "Khách Hàng & Tư Vấn",
       bio: "Chuyên viên Client Relations của Three Bugs Studio. Anh tiếp nhận yêu cầu, tư vấn gói dịch vụ phù hợp và đồng hành cùng khách hàng trong suốt dự án. Liên hệ trực tiếp: 0359.708.826 (Zalo).",
       specialties: ["Tư vấn Dịch vụ", "Chăm sóc khách hàng", "Tiếp nhận Yêu cầu", "Theo dõi Dự án"],
       socials: {},
@@ -810,12 +810,49 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
       diagramRole: "CLIENT RELATIONS · CLIENT CARE",
       nodeId: "node_dokhang",
       highlightBadge: "ZALO 0359.708.826"
+    },
+    {
+      name: "Minh Duc",
+      role: "Customer Relation (Kỹ Thuật)",
+      bio: "Cầu nối giữa khách hàng và đội ngũ kỹ sư. Anh tìm hiểu nhu cầu kinh doanh, tư vấn giải pháp kỹ thuật và lộ trình triển khai phù hợp, rồi theo sát dự án để khách luôn nắm rõ tiến độ. Liên hệ trực tiếp: 0867.474.204 (Zalo).",
+      specialties: ["Tư vấn Giải pháp", "Lộ trình Triển khai", "Chăm sóc khách hàng", "Theo dõi Tiến độ"],
+      socials: {},
+      colorTag: {
+        name: "Indigo Blue",
+        hex: "#6366F1",
+        badgeClass: "bg-[#6366F1]/15 text-[#6366F1] border-[#6366F1]/40",
+        glowClass: "border-[#6366F1]/40 shadow-[0_0_20px_rgba(99,102,241,0.25)]",
+        borderHex: "#6366F1"
+      },
+      diagramRole: "CLIENT RELATIONS · TECH CONSULTING",
+      nodeId: "node_minhduc",
+      highlightBadge: "ZALO 0867.474.204"
     }
   ],
   en: [
     {
+      name: "Minh Thu",
+      role: "Co-Founder & Accountant",
+      bio: "Co-founder of the studio, interface designer and internal financial bookkeeper for Three Bugs Studio. She oversees project financial records, operational bookkeeping, and crafts clean, high-conversion UI/UX design systems.",
+      specialties: ["UI/UX Design", "Financial Bookkeeping", "Studio Operations", "Design Systems"],
+      socials: {
+        github: "https://github.com/mthutt"
+      },
+      colorTag: {
+        name: "Neon Violet",
+        hex: "#A855F7",
+        badgeClass: "bg-[#A855F7]/15 text-[#C084FC] border-[#A855F7]/40",
+        glowClass: "border-[#A855F7]/40 shadow-[0_0_20px_rgba(168,85,247,0.25)]",
+        borderHex: "#A855F7"
+      },
+      diagramRole: "UI/UX & STUDIO FINANCIAL OPERATIONS",
+      nodeId: "node_thutran",
+      connectsTo: ["node_hohuy", "node_haovu"],
+      highlightBadge: "FINANCIAL OPS"
+    },
+    {
       name: "Duong Phu Dong",
-      role: "Studio Founder & Enterprise Project Lead",
+      role: "Studio Founder",
       bio: "Founder of Three Bugs Studio with proven enterprise project execution experience (notably Project Luvcraft for Project Pluto featured on RMIT Showcase). He oversees end-to-end architecture, technical specifications, and timely delivery; on H1T MICRO he is the Solution Architect and Backend Engineer (Golang, Supabase, VPS).",
       specialties: ["Solution Architecture", "Golang Backend", "Enterprise Project Management", "RMIT Enterprise Showcase"],
       socials: {
@@ -836,28 +873,52 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
       highlightBadge: "RMIT SHOWCASE"
     },
     {
-      name: "Thu Tran",
-      role: "Co-Founder, UI/UX Designer & Studio Financial Operations",
-      bio: "Co-founder of the studio, interface designer and internal financial bookkeeper for Three Bugs Studio. She oversees project financial records, operational bookkeeping, and crafts clean, high-conversion UI/UX design systems.",
-      specialties: ["UI/UX Design", "Financial Bookkeeping", "Studio Operations", "Design Systems"],
+      name: "Ho Quang Huy",
+      role: "Full-stack Developer",
+      bio: "Cloud infrastructure and full-stack engineer with proven enterprise development experience featured on RMIT Showcase (Project Luvcraft). He architects asynchronous pipelines (FastAPI, RabbitMQ, Celery), Docker containers, PostgreSQL, and robust CI/CD environments.",
+      specialties: ["DevOps & Docker Setup", "FastAPI & Python Backend", "Microservice Systems", "PostgreSQL Database"],
       socials: {
-        github: "https://github.com/mthutt"
+        github: "https://github.com/HoHuy2402"
       },
       colorTag: {
-        name: "Neon Violet",
-        hex: "#A855F7",
-        badgeClass: "bg-[#A855F7]/15 text-[#C084FC] border-[#A855F7]/40",
-        glowClass: "border-[#A855F7]/40 shadow-[0_0_20px_rgba(168,85,247,0.25)]",
-        borderHex: "#A855F7"
+        name: "Emerald Mint",
+        hex: "#10B981",
+        badgeClass: "bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40",
+        glowClass: "border-[#10B981]/40 shadow-[0_0_20px_rgba(16,185,129,0.25)]",
+        borderHex: "#10B981"
       },
-      diagramRole: "UI/UX & STUDIO FINANCIAL OPERATIONS",
-      nodeId: "node_thutran",
-      connectsTo: ["node_hohuy", "node_haovu"],
-      highlightBadge: "FINANCIAL OPS"
+      diagramRole: "FULL-STACK DEVELOPMENT",
+      nodeId: "node_hohuy",
+      connectsTo: ["node_hoangdong"],
+      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
+      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
+      highlightBadge: "RMIT SHOWCASE"
+    },
+    {
+      name: "Hao Vu",
+      role: "Full-stack Developer",
+      bio: "Server-side and database architect with proven enterprise project delivery on RMIT Showcase (Project Luvcraft). He builds secure Golang backend APIs, optimized PostgreSQL schemas, Role-Based Access Control (RBAC), and data pipelines; on H1T MICRO he built the entire Next.js frontend.",
+      specialties: ["Golang Backend Engineering", "Next.js Frontend", "Database Optimization", "Enterprise RBAC Security"],
+      socials: {
+        github: "https://github.com/haovu310"
+      },
+      colorTag: {
+        name: "Rose Crimson",
+        hex: "#F43F5E",
+        badgeClass: "bg-[#F43F5E]/15 text-[#FB7185] border-[#F43F5E]/40",
+        glowClass: "border-[#F43F5E]/40 shadow-[0_0_20px_rgba(244,63,94,0.25)]",
+        borderHex: "#F43F5E"
+      },
+      diagramRole: "FULL-STACK DEVELOPMENT",
+      nodeId: "node_haovu",
+      connectsTo: ["node_hohuy"],
+      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
+      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
+      highlightBadge: "RMIT SHOWCASE"
     },
     {
       name: "Huynh Quang Dong",
-      role: "Scrum Master & Enterprise QA Lead",
+      role: "Scrum Master & Tester",
       bio: "Agile Scrum coordinator and quality assurance lead with verified enterprise project experience (Project Luvcraft on RMIT Showcase). He enforces rigorous QA testing, test automation, and flawless milestone delivery.",
       specialties: ["Enterprise QA Testing", "Agile Scrum Master", "Stress Testing", "Quality Delivery"],
       socials: {
@@ -878,52 +939,8 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
       highlightBadge: "RMIT SHOWCASE"
     },
     {
-      name: "Ho Quang Huy",
-      role: "DevOps & Enterprise Full Stack (FastAPI / Node.js) Engineer",
-      bio: "Cloud infrastructure and full-stack engineer with proven enterprise development experience featured on RMIT Showcase (Project Luvcraft). He architects asynchronous pipelines (FastAPI, RabbitMQ, Celery), Docker containers, PostgreSQL, and robust CI/CD environments.",
-      specialties: ["DevOps & Docker Setup", "FastAPI & Python Backend", "Microservice Systems", "PostgreSQL Database"],
-      socials: {
-        github: "https://github.com/HoHuy2402"
-      },
-      colorTag: {
-        name: "Emerald Mint",
-        hex: "#10B981",
-        badgeClass: "bg-[#10B981]/15 text-[#34D399] border-[#10B981]/40",
-        glowClass: "border-[#10B981]/40 shadow-[0_0_20px_rgba(16,185,129,0.25)]",
-        borderHex: "#10B981"
-      },
-      diagramRole: "DEVOPS & FASTAPI FULLSTACK PIPELINE",
-      nodeId: "node_hohuy",
-      connectsTo: ["node_hoangdong"],
-      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
-      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
-      highlightBadge: "RMIT SHOWCASE"
-    },
-    {
-      name: "Hao Vu",
-      role: "Enterprise Backend & Golang Engineer",
-      bio: "Server-side and database architect with proven enterprise project delivery on RMIT Showcase (Project Luvcraft). He builds secure Golang backend APIs, optimized PostgreSQL schemas, Role-Based Access Control (RBAC), and data pipelines; on H1T MICRO he built the entire Next.js frontend.",
-      specialties: ["Golang Backend Engineering", "Next.js Frontend", "Database Optimization", "Enterprise RBAC Security"],
-      socials: {
-        github: "https://github.com/haovu310"
-      },
-      colorTag: {
-        name: "Rose Crimson",
-        hex: "#F43F5E",
-        badgeClass: "bg-[#F43F5E]/15 text-[#FB7185] border-[#F43F5E]/40",
-        glowClass: "border-[#F43F5E]/40 shadow-[0_0_20px_rgba(244,63,94,0.25)]",
-        borderHex: "#F43F5E"
-      },
-      diagramRole: "GOLANG BACKEND & DATABASE ARCHITECT",
-      nodeId: "node_haovu",
-      connectsTo: ["node_hohuy"],
-      showcaseUrl: "https://www.rmitvn-showcase.com/nightswatch10f37c09",
-      showcaseLabel: "RMIT Enterprise Showcase (Project Luvcraft)",
-      highlightBadge: "RMIT SHOWCASE"
-    },
-    {
       name: "Hoang Do",
-      role: "Client Relations · Quotes & Aftercare",
+      role: "Client Relations & Consulting",
       bio: "Three Bugs Studio's main point of contact for clients. He takes in requests, recommends the right package and prepares transparent cost estimates, and he runs the Hourly Maintenance plan after handover. Direct line: 0392.996.307 (Zalo).",
       specialties: ["Consulting & Quotes", "Client Care", "Maintenance Coordination", "Project Scoping"],
       socials: {},
@@ -940,7 +957,7 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
     },
     {
       name: "Do Khang",
-      role: "Client Relations · Consulting & Client Care",
+      role: "Client Relations & Consulting",
       bio: "A Client Relations specialist at Three Bugs Studio. He takes in requests, recommends the right package and stays with clients throughout the project. Direct line: 0359.708.826 (Zalo).",
       specialties: ["Service Consulting", "Client Care", "Request Intake", "Project Follow-up"],
       socials: {},
@@ -954,6 +971,23 @@ export const TEAM_DATA: Record<"vi" | "en", TeamMember[]> = {
       diagramRole: "CLIENT RELATIONS · CLIENT CARE",
       nodeId: "node_dokhang",
       highlightBadge: "ZALO 0359.708.826"
+    },
+    {
+      name: "Minh Duc",
+      role: "Customer Relation (Technical)",
+      bio: "The bridge between clients and our engineers. He learns your business needs, recommends the technical solution and delivery roadmap, then follows the project so you always know where it stands. Direct line: 0867.474.204 (Zalo).",
+      specialties: ["Solution Consulting", "Delivery Roadmap", "Client Care", "Progress Tracking"],
+      socials: {},
+      colorTag: {
+        name: "Indigo Blue",
+        hex: "#6366F1",
+        badgeClass: "bg-[#6366F1]/15 text-[#6366F1] border-[#6366F1]/40",
+        glowClass: "border-[#6366F1]/40 shadow-[0_0_20px_rgba(99,102,241,0.25)]",
+        borderHex: "#6366F1"
+      },
+      diagramRole: "CLIENT RELATIONS · TECH CONSULTING",
+      nodeId: "node_minhduc",
+      highlightBadge: "ZALO 0867.474.204"
     }
   ]
 };
