@@ -32,56 +32,22 @@ const PROOF = {
   ],
 };
 
-const MODULES = {
-  vi: ["Bán hàng", "Đặt lịch", "Khách hàng", "Báo cáo", "Phân quyền"],
-  en: ["Sales", "Booking", "Customers", "Reports", "Access"],
-};
-
-// Decorative admin-panel sketch: shows what "a full system" means. No client data.
-function SystemMock({ lang }: { lang: "vi" | "en" }) {
-  const bars = [38, 62, 45, 80, 58, 92, 70];
+// The three bugs circle the 3B mark. Pure CSS: offset-path traces the frame edge.
+function BugMark() {
   return (
-    <div
-      aria-hidden="true"
-      className="border border-line bg-canvas shadow-[0_0_0_1px_rgba(255,106,0,0.12),0_30px_80px_-30px_rgba(255,106,0,0.35)]"
-    >
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-        <span className="size-2 rounded-full bg-brand-orange" />
-        <span className="size-2 rounded-full bg-line" />
-        <span className="size-2 rounded-full bg-line" />
-        <span className="ml-2">admin.3b / {lang === "vi" ? "bảng điều khiển" : "dashboard"}</span>
+    <div aria-hidden="true" className="relative aspect-square w-full max-w-[24rem] ml-auto select-none">
+      <div className="absolute inset-0 border border-line" />
+      {["top-0 left-0 border-t-2 border-l-2", "top-0 right-0 border-t-2 border-r-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((pos) => (
+        <span key={pos} className={"absolute size-6 border-brand-orange " + pos} />
+      ))}
+      <div className="absolute inset-0 flex items-center justify-center font-display font-semibold leading-none tracking-[-0.06em] text-[11rem] xl:text-[13rem]">
+        <span className="text-ink" style={{ WebkitTextStroke: "1.5px currentColor", WebkitTextFillColor: "transparent" }}>3</span>
+        <span className="text-brand-orange" style={{ textShadow: "0 0 60px rgba(255,106,0,0.45)" }}>B</span>
       </div>
-      <div className="grid grid-cols-[8.5rem_1fr]">
-        <ul className="border-r border-line p-3 space-y-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-          {MODULES[lang].map((m, i) => (
-            <li key={m} className={"px-2 py-1.5 " + (i === 0 ? "bg-brand-orange text-[#090909] font-semibold" : "")}>
-              {m}
-            </li>
-          ))}
-        </ul>
-        <div className="p-4 space-y-4">
-          <div className="flex items-end gap-1.5 h-24">
-            {bars.map((h, i) => (
-              <span
-                key={i}
-                style={{ height: h + "%" }}
-                className={"flex-1 " + (i === 5 ? "bg-brand-orange" : "bg-ink/15")}
-              />
-            ))}
-          </div>
-          <ul className="space-y-2 font-mono text-[11px] text-ink-muted">
-            {[lang === "vi" ? "Đơn hàng mới" : "New order", lang === "vi" ? "Lịch hẹn xác nhận" : "Booking confirmed", lang === "vi" ? "Sao lưu dữ liệu" : "Backup complete"].map((row) => (
-              <li key={row} className="flex items-center justify-between border-t border-line pt-2">
-                <span>{row}</span>
-                <span className="text-brand-ink">OK</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <p className="border-t border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
-        {lang === "vi" ? "Giao diện minh họa" : "Illustrative interface"}
-      </p>
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="bug-orbit" style={{ animationDelay: `${-i * 3}s`, offsetDistance: `${i * 33.3}%` }} />
+      ))}
+      <p className="absolute -bottom-7 right-0 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-muted">3 bugs · 1 studio</p>
     </div>
   );
 }
@@ -143,7 +109,7 @@ export default function Hero({ lang }: HeroProps) {
         </motion.h1>
 
         <motion.div {...rise(0.5)} className="hidden lg:block lg:col-span-5">
-          <SystemMock lang={lang} />
+          <BugMark />
         </motion.div>
         </div>
 
