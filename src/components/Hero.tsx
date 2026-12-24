@@ -16,6 +16,76 @@ const rise = (delay: number) => ({
   transition: { delay, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
 });
 
+// Real, verifiable results from the shipped projects in PROJECTS_DATA.
+const PROOF = {
+  vi: [
+    { value: "2.500+", label: "Người dùng", note: "H1T MICRO, hệ thống do 3B xây và vận hành" },
+    { value: "#1", label: "Product of the Day", note: "Unikorn.vn" },
+    { value: "99 · 100 · 100", label: "Lighthouse", note: "Hiệu năng · SEO · Trợ năng" },
+    { value: "98%", label: "Điểm SEO", note: "Sukajan Store, 15.000+ lượt truy cập" },
+  ],
+  en: [
+    { value: "2,500+", label: "Active users", note: "H1T MICRO, a system 3B built and runs" },
+    { value: "#1", label: "Product of the Day", note: "Unikorn.vn" },
+    { value: "99 · 100 · 100", label: "Lighthouse", note: "Performance · SEO · Accessibility" },
+    { value: "98%", label: "SEO score", note: "Sukajan Store, 15,000+ visits" },
+  ],
+};
+
+const MODULES = {
+  vi: ["Bán hàng", "Đặt lịch", "Khách hàng", "Báo cáo", "Phân quyền"],
+  en: ["Sales", "Booking", "Customers", "Reports", "Access"],
+};
+
+// Decorative admin-panel sketch: shows what "a full system" means. No client data.
+function SystemMock({ lang }: { lang: "vi" | "en" }) {
+  const bars = [38, 62, 45, 80, 58, 92, 70];
+  return (
+    <div
+      aria-hidden="true"
+      className="border border-line bg-canvas shadow-[0_0_0_1px_rgba(255,106,0,0.12),0_30px_80px_-30px_rgba(255,106,0,0.35)]"
+    >
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+        <span className="size-2 rounded-full bg-brand-orange" />
+        <span className="size-2 rounded-full bg-line" />
+        <span className="size-2 rounded-full bg-line" />
+        <span className="ml-2">admin.3b / {lang === "vi" ? "bảng điều khiển" : "dashboard"}</span>
+      </div>
+      <div className="grid grid-cols-[8.5rem_1fr]">
+        <ul className="border-r border-line p-3 space-y-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+          {MODULES[lang].map((m, i) => (
+            <li key={m} className={"px-2 py-1.5 " + (i === 0 ? "bg-brand-orange text-[#090909] font-semibold" : "")}>
+              {m}
+            </li>
+          ))}
+        </ul>
+        <div className="p-4 space-y-4">
+          <div className="flex items-end gap-1.5 h-24">
+            {bars.map((h, i) => (
+              <span
+                key={i}
+                style={{ height: h + "%" }}
+                className={"flex-1 " + (i === 5 ? "bg-brand-orange" : "bg-ink/15")}
+              />
+            ))}
+          </div>
+          <ul className="space-y-2 font-mono text-[11px] text-ink-muted">
+            {[lang === "vi" ? "Đơn hàng mới" : "New order", lang === "vi" ? "Lịch hẹn xác nhận" : "Booking confirmed", lang === "vi" ? "Sao lưu dữ liệu" : "Backup complete"].map((row) => (
+              <li key={row} className="flex items-center justify-between border-t border-line pt-2">
+                <span>{row}</span>
+                <span className="text-brand-ink">OK</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="border-t border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+        {lang === "vi" ? "Giao diện minh họa" : "Illustrative interface"}
+      </p>
+    </div>
+  );
+}
+
 // Corporate hero: meta rule on top, oversized left-aligned statement, three-column footer row.
 export default function Hero({ lang }: HeroProps) {
   const [time, setTime] = useState(hcmcTime);
@@ -55,10 +125,11 @@ export default function Hero({ lang }: HeroProps) {
           <span className="hidden sm:inline tabular-nums">HCMC {time} · GMT+7</span>
         </motion.div>
 
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center my-14 md:my-16">
         <motion.h1
           id="hero-title"
           {...rise(0.35)}
-          className="font-display font-semibold text-5xl md:text-7xl lg:text-[6.5rem] tracking-[-0.04em] text-ink leading-[1.02] my-16 md:my-20 [text-wrap:balance]"
+          className="lg:col-span-7 font-display font-semibold text-5xl md:text-7xl lg:text-[4.75rem] xl:text-[5.5rem] tracking-[-0.04em] text-ink leading-[1.02] [text-wrap:balance]"
         >
           {lang === "vi" ? (
             <>
@@ -70,6 +141,11 @@ export default function Hero({ lang }: HeroProps) {
             </>
           )}
         </motion.h1>
+
+        <motion.div {...rise(0.5)} className="hidden lg:block lg:col-span-5">
+          <SystemMock lang={lang} />
+        </motion.div>
+        </div>
 
         <motion.div {...rise(0.5)} className="grid md:grid-cols-12 gap-8 md:gap-6 border-t border-line pt-8">
           <p
@@ -102,6 +178,18 @@ export default function Hero({ lang }: HeroProps) {
             </button>
           </div>
         </motion.div>
+
+        <motion.dl {...rise(0.65)} className="mt-10 grid grid-cols-2 md:grid-cols-4 border border-line divide-x divide-y md:divide-y-0 divide-line">
+          {PROOF[lang].map((p) => (
+            <div key={p.label} className="p-4 md:p-5">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted order-2">{p.label}</dt>
+              <dd className="font-display font-semibold text-3xl md:text-4xl tracking-[-0.03em] text-ink mt-2">
+                <span className="text-brand-ink">{p.value}</span>
+              </dd>
+              <p className="text-xs text-ink-muted mt-1">{p.note}</p>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
