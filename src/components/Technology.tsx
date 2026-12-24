@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { TECH_DATA, TRANSLATIONS } from "../data";
 import { motion } from "motion/react";
 import TechIcon from "./TechIcon";
@@ -8,7 +8,6 @@ interface TechnologyProps {
 }
 
 export default function Technology({ lang }: TechnologyProps) {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const t = TRANSLATIONS[lang];
   const techList = TECH_DATA[lang];
 
@@ -28,7 +27,7 @@ export default function Technology({ lang }: TechnologyProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         
         {/* Section Header */}
-        <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20">
+        <motion.div variants={itemVariants} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-brand-ink">
@@ -45,76 +44,22 @@ export default function Technology({ lang }: TechnologyProps) {
           </p>
         </motion.div>
 
-        {/* Technical Grid Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 border-l border-t border-line" id="tech-grid">
-          {techList.map((tech, idx) => {
-            const isHovered = hoveredIdx === idx;
-
-            return (
-              <motion.div
-                key={tech.name}
-                id={`tech-cell-${idx}`}
-                tabIndex={0}
-                role="article"
-                aria-label={`${tech.name}: ${tech.description}`}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                onFocus={() => setHoveredIdx(idx)}
-                onBlur={() => setHoveredIdx(null)}
-                variants={itemVariants}
-                className="group p-6 md:p-8 bg-transparent border-r border-b border-line hover:bg-surface/30 transition-all duration-300 relative overflow-hidden flex flex-col justify-between min-h-[190px] cursor-default select-none focus-terminal outline-none"
-              >
-                {/* Spotlight background gradient hover effect */}
-                <div
-                  className={`absolute inset-0 bg-[radial-gradient(circle_at_var(--x,_50%)_var(--y,_50%),_rgba(255,_106,_0,_0.05)_0%,_transparent_60%)] pointer-events-none transition-opacity duration-500 ${
-                    isHovered ? "opacity-100" : "opacity-0"
-                  }`}
-                  style={
-                    {
-                      "--x": "50%",
-                      "--y": "50%"
-                    } as React.CSSProperties
-                  }
-                />
-
-                {/* Top Corner Orange Indicator */}
-                <span className={`absolute top-0 right-0 w-1.5 h-1.5 bg-brand-orange transition-transform duration-300 ${
-                  isHovered ? "scale-100" : "scale-0"
-                }`} />
-
-                {/* Header (Real Tech Brand Logo + Category Tag) */}
-                <div className="flex items-center justify-between">
-                  <div className={`p-2.5 rounded-sm border transition-all flex items-center justify-center ${
-                    isHovered ? "border-brand-orange/40 bg-brand-orange/10 " : "border-line bg-white/[0.03]"
-                  }`}>
-                    <TechIcon name={tech.name} className="w-6 h-6 text-xl" />
-                  </div>
-                  <span className="font-mono text-xs uppercase tracking-widest text-ink-muted bg-line px-2 py-0.5 rounded-sm border border-line">
-                    [{tech.category}]
-                  </span>
-                </div>
-
-                {/* Tech Title */}
-                <div className="mt-6">
-                  <h3 className="font-display font-medium text-xl md:text-2xl text-ink group-hover:text-brand-ink transition-colors">
-                    {tech.name}
-                  </h3>
-                  <p className="font-sans text-xs text-ink-muted font-light leading-relaxed mt-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
-                    {tech.description}
-                  </p>
-                </div>
-
-                {/* Bottom Core Level Indicator */}
-                <div className="mt-4 pt-3 border-t border-line flex items-center justify-between">
-                  <span className="font-mono text-xs text-ink-muted">{lang === "vi" ? "CẤP ĐỘ" : "LEVEL"}</span>
-                  <span className="font-mono text-xs text-ink tracking-widest uppercase">
-                    {tech.level}
-                  </span>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+        {/* Compact stack strip: name and category only, detail stays in the tooltip */}
+        <ul className="flex flex-wrap gap-2" id="tech-grid">
+          {techList.map((tech, idx) => (
+            <motion.li
+              key={tech.name}
+              id={`tech-cell-${idx}`}
+              variants={itemVariants}
+              title={`${tech.name}: ${tech.description}`}
+              className="group flex items-center gap-2.5 border border-line px-3 py-2 hover:border-brand-orange/50 transition-colors"
+            >
+              <TechIcon name={tech.name} className="w-5 h-5 text-base" />
+              <span className="font-display font-medium text-sm text-ink group-hover:text-brand-ink transition-colors">{tech.name}</span>
+              <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">{tech.category}</span>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );
