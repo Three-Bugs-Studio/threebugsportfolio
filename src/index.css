@@ -941,3 +941,8 @@ html.light .member-tag {
 
 
 
+
+/* Hero: three bugs run along the frame of the 3B mark */
+.bug-orbit{position:absolute;top:0;left:0;width:.7rem;height:.7rem;border-radius:9999px;background:#FF6A00;box-shadow:0 0 14px 4px rgba(255,106,0,.6);offset-path:inset(0);animation:bug-run 9s linear infinite}
+@keyframes bug-run{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.bug-orbit{animation:none}}
