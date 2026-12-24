@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   PlusIcon,
   MinusIcon,
-  SearchIcon,
   ChatIcon,
   ArrowRightIcon,
   CheckIcon,
@@ -18,17 +17,8 @@ export default function FAQ({ lang }: FAQProps) {
   const t = TRANSLATIONS[lang];
   const list = FAQ_DATA[lang];
   const [openIdx, setOpenIdx] = useState<number | null>(0);
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-
-  const categories = [
-    { id: "all", labelVi: "Tất Cả (8)", labelEn: "All (8)" },
-    { id: "ownership", labelVi: "Sở Hữu & Bản Quyền", labelEn: "Ownership & Code" },
-    { id: "pricing", labelVi: "Chi Phí & 0đ Phí Ẩn", labelEn: "Pricing & 0đ Fees" },
-    { id: "warranty", labelVi: "Bảo Hành & Tiến Độ", labelEn: "Warranty & Timeline" },
-    { id: "quality", labelVi: "SEO & Bảo Mật NDA", labelEn: "SEO & NDA Security" },
-  ];
-
+  const [showAll, setShowAll] = useState(false);
+  
   const toggleItem = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);
   };
@@ -40,17 +30,7 @@ export default function FAQ({ lang }: FAQProps) {
     }
   };
 
-  const filteredList = list.filter(item => {
-    const matchesCategory = selectedCategory === "all" || item.category === selectedCategory;
-    if (!matchesCategory) return false;
-    if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    const matchesQuestion = item.question.toLowerCase().includes(q);
-    const matchesAnswer = item.answer.toLowerCase().includes(q);
-    const matchesBadge = item.badge ? item.badge.toLowerCase().includes(q) : false;
-    const matchesBenefits = item.keyBenefits ? item.keyBenefits.some(b => b.toLowerCase().includes(q)) : false;
-    return matchesQuestion || matchesAnswer || matchesBadge || matchesBenefits;
-  });
+  const filteredList = showAll ? list : list.slice(0, 4);
 
   return (
     <section id="faq" className="py-16 md:py-20 bg-canvas border-t border-line relative overflow-hidden">
@@ -75,73 +55,11 @@ export default function FAQ({ lang }: FAQProps) {
               : "Clear, binding commitments covering 100% source code ownership, warranty support, strict NDA privacy, and zero hidden fees."}
           </p>
 
-          {/* Interactive Search Bar */}
-          <div className="mt-8 w-full max-w-md relative">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label={lang === "vi" ? "Tìm kiếm câu hỏi thường gặp" : "Search frequently asked questions"}
-              placeholder={lang === "vi" ? "Tìm câu hỏi (vd: bảo hành, mã nguồn, chi phí, SEO...)" : "Search FAQ (e.g., ownership, warranty, fees, SEO...)"}
-              className="w-full bg-surface border border-line focus:border-brand-orange text-xs md:text-sm text-ink placeholder-[#8E8E93] px-10 py-3 rounded-sm outline-none transition-colors shadow-lg focus-terminal"
-            />
-            <SearchIcon size={16} className="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                aria-label={lang === "vi" ? "Xóa tìm kiếm" : "Clear search"}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink-muted hover:text-ink focus-terminal px-1 py-0.5 rounded-sm"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          {/* Quick Filter Category Tabs */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              const label = lang === "vi" ? cat.labelVi : cat.labelEn;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  aria-pressed={isSelected}
-                  className={`font-mono text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-sm transition-all duration-200 border focus-terminal outline-none active:scale-95 ${
-                    isSelected
-                      ? "bg-brand-orange text-[#090909] font-bold border-brand-orange shadow-md shadow-brand-orange/20 scale-105"
-                      : "bg-surface text-ink-muted border-line hover:border-white/25 hover:text-ink"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Result count indicator */}
-          <div className="mt-3 font-mono text-xs text-ink-muted">
-            {lang === "vi"
-              ? `Hiển thị ${filteredList.length} / ${list.length} cam kết minh bạch`
-              : `Showing ${filteredList.length} of ${list.length} transparent guarantees`}
-          </div>
         </div>
 
         {/* Dynamic Interactive Accordion List */}
         <div className="space-y-4">
-          {filteredList.length === 0 ? (
-            <div className="text-center py-12 bg-surface border border-line  p-6">
-              <p className="font-sans text-sm text-ink-muted">
-                {lang === "vi" ? "Không tìm thấy câu hỏi phù hợp. Hãy kết nối trực tiếp cùng đội ngũ kỹ sư của Studio!" : "No matching questions found. Consult directly with our engineering team!"}
-              </p>
-              <button
-                onClick={handleScrollToContact}
-                className="mt-4 font-mono text-xs text-brand-ink underline font-bold"
-              >
-                {lang === "vi" ? "GỬI CÂU HỎI TRỰC TIẾP ✈" : "ASK A QUESTION DIRECTLY ✈"}
-              </button>
-            </div>
-          ) : (
+          {(
             filteredList.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
@@ -236,8 +154,20 @@ export default function FAQ({ lang }: FAQProps) {
           )}
         </div>
 
+        {list.length > 4 && (
+          <button
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="mt-6 w-full border border-line py-3 font-mono text-xs uppercase tracking-widest text-ink hover:border-brand-orange/60 transition-colors focus-terminal"
+          >
+            {showAll
+              ? lang === "vi" ? "Thu gọn" : "Show fewer"
+              : lang === "vi" ? `Xem thêm ${list.length - 4} câu hỏi` : `Show ${list.length - 4} more questions`}
+          </button>
+        )}
+
         {/* FAQ Footer Direct Consultation Callout */}
-        <div className="mt-14 bg-surface border border-line  p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left shadow-xl">
+        <div className="mt-10 bg-surface border border-line  p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left shadow-xl">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12  bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-center text-brand-ink shrink-0">
               <ChatIcon size={20} className="w-5 h-5" />
