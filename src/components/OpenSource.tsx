@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import sketchImg from "@/assets/3bcad/sketch.webp";
 import demoImg from "@/assets/3binfrastructure/demo.webp";
+import workspaceImg from "@/assets/workspace/dashboard.webp";
+
+const WORKSPACE_URL = "https://workspace.3bstudio.me/";
 
 const CAD_REPO = "https://github.com/Three-Bugs-Studio/3bcad";
 
@@ -270,6 +273,64 @@ function ProductCard({ product, index, lang }: { product: Product; index: number
   );
 }
 
+// Three Bugs Workspace: a closed product (no repo), so it gets its own wide card instead of a GitHub one.
+function WorkspaceCard({ lang }: { lang: "vi" | "en" }) {
+  const vi = lang === "vi";
+  const features = vi
+    ? ["Bảng công việc cho cả nhóm", "Khách xem tiến độ trực tiếp", "Khách duyệt bằng văn bản", "GitHub, Vercel, Netlify"]
+    : ["One board for the team", "Clients follow progress live", "Written client approvals", "GitHub, Vercel, Netlify"];
+  const name = "Three Bugs Workspace";
+  return (
+    <article id="workspace" className="bg-canvas grid lg:grid-cols-2 scroll-mt-24 border-t border-line">
+      <div className="flex flex-col">
+        <div className="flex items-center justify-between gap-4 px-5 md:px-6 py-3 border-b border-line font-mono text-xs uppercase tracking-[0.25em]">
+          <span>
+            <span className="text-brand-ink font-semibold">P-03</span>
+            <span className="mx-3 text-ink-muted">/</span>
+            <span className="text-ink">{name}</span>
+          </span>
+          <span className="text-ink-muted">{vi ? "Mới ra mắt" : "New"}</span>
+        </div>
+        <div className="p-5 md:p-6 flex flex-col gap-5 flex-1">
+          <h3 className="font-display font-semibold text-xl md:text-2xl tracking-tight text-ink leading-snug [text-wrap:balance]">
+            {vi ? "Bạn quản lý dự án. Khách của bạn thấy nó chuyển động." : "You run the project. Your client sees it move."}
+          </h3>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            {vi
+              ? "Một bảng cho đội ngũ, một góc nhìn rõ ràng cho khách. Bớt những tin nhắn hỏi \"có tin gì chưa?\"."
+              : "One board for your team. One clear view for your client. Fewer \u201cany news?\u201d messages for everybody."}
+          </p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-ink-muted">
+            {features.map((f) => (
+              <li key={f} className="flex gap-2">
+                <span className="text-brand-ink" aria-hidden="true">—</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <p className="font-mono text-xs text-ink-muted">Next.js · GitHub · Vercel · Netlify</p>
+          <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-1">
+            <a href={WORKSPACE_URL} target="_blank" rel="noreferrer" className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 bg-brand-orange text-[#090909] font-semibold focus-terminal">
+              {vi ? "Mở Workspace" : "Open Workspace"} ↗
+            </a>
+            <a href={`${WORKSPACE_URL}register`} target="_blank" rel="noreferrer" className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 border border-line text-ink focus-terminal">
+              {vi ? "Tạo workspace" : "Create workspace"} ↗
+            </a>
+          </div>
+        </div>
+      </div>
+      <img
+        src={workspaceImg}
+        alt={vi ? "Bảng điều khiển của Three Bugs Workspace: việc đã xong mỗi ngày, lịch hạn chót và những việc chờ khách trả lời" : "The Three Bugs Workspace dashboard: finished tasks per day, a calendar with due dates and what waits for a client answer"}
+        loading="lazy"
+        width={2560}
+        height={2120}
+        className="w-full h-full max-h-[34rem] object-cover object-top-left border-t lg:border-t-0 lg:border-l border-line"
+      />
+    </article>
+  );
+}
+
 // Studio products: both open-source projects as two compact "product file" cards side by side.
 export default function OpenSource({ lang }: { lang: "vi" | "en" }) {
   const vi = lang === "vi";
@@ -279,14 +340,14 @@ export default function OpenSource({ lang }: { lang: "vi" | "en" }) {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-brand-ink">
-              {vi ? "Sản phẩm của studio · Mã nguồn mở" : "Studio products · Open source"}
+              {vi ? "Sản phẩm của studio" : "Studio products"}
             </span>
             <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-tight text-ink leading-[1.1] mt-4 [text-wrap:balance]">
               {vi ? "Ngoài làm cho khách, chúng tôi tự xây sản phẩm." : "Beyond client work, we build our own products."}
             </h2>
           </div>
           <p className="text-sm md:text-base text-ink-muted font-light leading-relaxed max-w-sm">
-            {vi ? "Hai dự án mở mã nguồn, phát triển công khai trên GitHub." : "Two open-source projects, developed in the open on GitHub."}
+            {vi ? "Hai dự án mã nguồn mở trên GitHub, và một nền tảng để studio cùng khách theo dõi dự án." : "Two open-source projects on GitHub, and a platform for studios and their clients to follow a project."}
           </p>
         </div>
 
@@ -294,6 +355,9 @@ export default function OpenSource({ lang }: { lang: "vi" | "en" }) {
           {PRODUCTS.map((p, i) => (
             <ProductCard key={p.id} product={p} index={i} lang={lang} />
           ))}
+        </div>
+        <div className="border border-t-0 border-line">
+          <WorkspaceCard lang={lang} />
         </div>
       </div>
     </section>
