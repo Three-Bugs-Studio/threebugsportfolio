@@ -1,33 +1,22 @@
 import React from "react";
 
-// Looping ticker, adapted from the Infinite Slider idea in Motion Primitives (MIT, @ibelick on 21st.dev).
-// Pure CSS transform animation, so it runs on the GPU and never re-renders React.
+// Static service strip. It used to scroll; the studio site now keeps motion to a minimum.
 interface MarqueeProps {
   items: string[];
-  durationSeconds?: number;
   className?: string;
 }
 
-export function Marquee({ items, durationSeconds = 40, className = "" }: MarqueeProps) {
-  const row = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <li key={item} className="flex items-center gap-10 whitespace-nowrap">
-          <span>{item}</span>
-          <span className="w-1.5 h-1.5 bg-brand-orange" />
-        </li>
-      ))}
-    </ul>
-  );
-
+export default function Marquee({ items, className = "" }: MarqueeProps) {
   return (
-    <div className={`marquee overflow-hidden ${className}`}>
-      <div className="marquee-track flex w-max" style={{ animationDuration: `${durationSeconds}s` }}>
-        {row(false)}
-        {row(true)}
-      </div>
+    <div className={className}>
+      <ul className="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-2">
+        {items.map((item) => (
+          <li key={item} className="flex items-center gap-8 whitespace-nowrap [&:last-child>span:last-child]:hidden">
+            <span>{item}</span>
+            <span aria-hidden="true" className="w-1.5 h-1.5 bg-brand-orange" />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
-
-export default Marquee;
