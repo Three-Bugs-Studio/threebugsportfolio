@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { PROCESS_DATA, TRANSLATIONS } from "../data";
 import { motion } from "motion/react";
 import { MapMarkerIcon, CheckIcon } from "./ui/MajesticIcon";
+import TwoTone from "./ui/TwoTone";
 
 interface ProcessProps {
   lang: "vi" | "en";
@@ -35,7 +36,7 @@ export default function Process({ lang }: ProcessProps) {
               <span className="h-[1px] w-12 bg-line" />
             </div>
             <h2 className="font-display font-medium text-4xl md:text-6xl tracking-tight text-ink leading-[1.05] [text-wrap:balance]">
-              {t.processHeading}
+              <TwoTone text={t.processHeading} />
             </h2>
           </div>
           <p className="font-mono text-xs text-ink-muted max-w-xs leading-relaxed">
@@ -45,119 +46,57 @@ export default function Process({ lang }: ProcessProps) {
           </p>
         </motion.div>
 
-        {/* Desktop View: Process Timeline Grid Layout */}
-        <div className="hidden lg:grid grid-cols-12 gap-12 items-start" id="timeline-box-desktop">
-          
-          {/* Left Side: Step Selector List (Grid-Span 5) */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+        {/* Desktop View: numbered list on the left, open detail panel on the right (reference layout) */}
+        <div className="hidden lg:grid grid-cols-12 gap-0 items-stretch" id="timeline-box-desktop">
+          <div className="lg:col-span-4 flex flex-col gap-1 pr-10">
             {stepsList.map((step, idx) => {
               const isActive = activeStepIdx === idx;
- 
               return (
-                <motion.button
+                <button
                   key={step.number}
                   id={`process-btn-${idx}`}
                   onClick={() => setActiveStepIdx(idx)}
-                  variants={itemVariants}
-                  className={`flex items-center justify-between text-left p-6 border transition-all duration-300 rounded-sm cursor-pointer w-full group interactive focus-terminal outline-none ${
-                    isActive
-                      ? "bg-surface/70 border-brand-orange/40 shadow-lg -translate-x-1"
-                      : "bg-transparent border-line hover:border-white/10 hover:bg-surface/10"
-                  }`}
+                  className="flex items-baseline gap-4 text-left py-4 w-full group interactive focus-terminal outline-none"
                 >
-                  <div className="flex items-center gap-5">
-                    {/* Index Number */}
-                    <span className={`font-mono text-sm tracking-wider font-semibold ${
-                      isActive ? "text-brand-ink" : "text-ink-muted group-hover:text-ink"
-                    }`}>
-                      {step.number}
-                    </span>
- 
-                    {/* Stage Title */}
-                    <div>
-                      <span className={`font-display font-medium text-lg md:text-xl transition-colors ${
-                        isActive ? "text-ink" : "text-ink-muted group-hover:text-ink"
-                      }`}>
-                        {step.title}
-                      </span>
-                    </div>
-                  </div>
- 
-                  {/* Stage Duration Tag */}
-                  <span className={`font-mono text-xs tracking-widest uppercase px-2.5 py-1 border rounded-sm transition-all ${
-                    isActive
-                      ? "bg-brand-orange/10 border-brand-orange text-brand-ink"
-                      : "bg-line border-line text-ink-muted"
-                  }`}>
-                    {step.duration}
+                  <span className={`font-mono text-sm tracking-wider ${isActive ? "text-brand-ink" : "text-ink-muted group-hover:text-ink"}`}>{step.number}.</span>
+                  <span className={`font-display text-xl md:text-2xl tracking-tight transition-colors ${isActive ? "text-brand-ink underline underline-offset-8 decoration-2" : "text-ink group-hover:text-brand-ink"}`}>
+                    {step.title}
                   </span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
- 
-          {/* Right Side: Step Details View (Grid-Span 7) */}
-          <div className="lg:col-span-7">
-            <motion.div variants={itemVariants} className="bg-surface/20 border border-line hover:border-white/10 p-8 md:p-12 min-h-[380px] flex flex-col justify-between rounded-sm relative overflow-hidden transition-all duration-300">
-              
-              {/* Background faint giant decorative stage indicator */}
-              <div className="absolute right-[-10px] bottom-[-20px] font-display font-bold text-9xl text-ink/[0.02] select-none pointer-events-none">
-                {stepsList[activeStepIdx]?.number}
-              </div>
- 
-              {/* Step Header */}
-              <div>
-                {/* 5-step visual pipeline progress */}
-                <div className="flex items-center gap-1.5 mb-6" aria-label={`Step ${activeStepIdx + 1} of ${stepsList.length}`}>
-                  {stepsList.map((_, pIdx) => (
-                    <div
-                      key={pIdx}
-                      className={`h-1 flex-1  transition-all duration-300 ${
-                        pIdx <= activeStepIdx
-                          ? "bg-brand-orange "
-                          : "bg-line"
-                      }`}
-                    />
-                  ))}
-                </div>
 
-                <div className="flex items-center gap-2 mb-4">
-                  <MapMarkerIcon size={16} className="w-4 h-4 text-brand-ink" />
-                  <span className="font-mono text-xs tracking-widest text-ink-muted uppercase">
-                    {lang === "vi" ? "GIAI ĐOẠN" : "PHASE"} {stepsList[activeStepIdx]?.number} / 05 — {stepsList[activeStepIdx]?.duration}
-                  </span>
-                </div>
- 
-                <h3 className="font-display font-medium text-2xl md:text-3xl text-ink mb-6">
-                  {stepsList[activeStepIdx]?.title}
-                </h3>
- 
-                <p className="font-sans text-sm md:text-base text-ink-muted font-light leading-relaxed mb-8 max-w-xl">
-                  {stepsList[activeStepIdx]?.description}
-                </p>
+          <div className="lg:col-span-8 border-l border-line pl-12 flex flex-col justify-between min-h-[380px]">
+            <div>
+              <div className="flex items-center gap-1.5 mb-8" aria-label={`Step ${activeStepIdx + 1} of ${stepsList.length}`}>
+                {stepsList.map((_, pIdx) => (
+                  <div key={pIdx} className={`h-1 flex-1 rounded-full transition-all duration-300 ${pIdx <= activeStepIdx ? "bg-brand-orange" : "bg-line"}`} />
+                ))}
               </div>
- 
-              {/* Stage Deliverables */}
-              <div className="border-t border-line pt-6">
-                <span className="font-mono text-xs tracking-widest text-brand-ink uppercase block mb-4">
-                  {t.processDeliverables}
+              <div className="flex items-center gap-2 mb-5">
+                <MapMarkerIcon size={16} className="w-4 h-4 text-brand-ink" />
+                <span className="font-mono text-xs tracking-widest text-ink-muted uppercase">
+                  {lang === "vi" ? "GIAI ĐOẠN" : "PHASE"} {stepsList[activeStepIdx]?.number} / 05 — {stepsList[activeStepIdx]?.duration}
                 </span>
- 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {stepsList[activeStepIdx]?.deliverables.map((deliv, dIdx) => (
-                    <div key={deliv} className="flex items-center gap-2.5">
-                      <div className="w-4 h-4  bg-brand-orange/10 flex items-center justify-center shrink-0 border border-brand-orange/20">
-                        <CheckIcon size={10} className="w-2.5 h-2.5 text-brand-ink" />
-                      </div>
-                      <span className="font-sans text-xs text-ink font-light">
-                        {deliv}
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
- 
-            </motion.div>
+              <h3 className="font-display font-semibold text-3xl md:text-4xl tracking-tight text-ink mb-6">{stepsList[activeStepIdx]?.title}</h3>
+              <p className="font-sans text-base md:text-lg text-ink-muted font-light leading-[1.7] mb-10 max-w-2xl">{stepsList[activeStepIdx]?.description}</p>
+            </div>
+
+            <div className="border-t border-line pt-6">
+              <span className="font-mono text-xs tracking-widest text-brand-ink uppercase block mb-4">{t.processDeliverables}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                {stepsList[activeStepIdx]?.deliverables.map((deliv) => (
+                  <div key={deliv} className="flex items-center gap-3">
+                    <div className="w-5 h-5 rounded-full bg-brand-orange/10 flex items-center justify-center shrink-0 border border-brand-orange/30">
+                      <CheckIcon size={10} className="w-2.5 h-2.5 text-brand-ink" />
+                    </div>
+                    <span className="font-sans text-sm text-ink font-light">{deliv}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -169,7 +108,7 @@ export default function Process({ lang }: ProcessProps) {
             return (
               <div
                 key={step.number}
-                className={`border rounded-sm transition-all duration-300 overflow-hidden ${
+                className={`border rounded-2xl transition-all duration-300 overflow-hidden ${
                   isActive
                     ? "bg-surface/55 border-brand-orange/30 shadow-lg"
                     : "bg-surface/10 border-line"
@@ -189,7 +128,7 @@ export default function Process({ lang }: ProcessProps) {
                       {step.title}
                     </span>
                   </div>
-                  <span className={`font-mono text-xs px-2 py-0.5 border rounded-sm ${
+                  <span className={`font-mono text-xs px-2 py-0.5 border rounded-2xl ${
                     isActive ? "bg-brand-orange/10 border-brand-orange text-brand-ink" : "bg-line border-line text-ink-muted"
                   }`}>
                     {step.duration}
