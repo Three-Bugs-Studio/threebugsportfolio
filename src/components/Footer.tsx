@@ -1,101 +1,8 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import Logo from "./Logo";
 import { TRANSLATIONS } from "../data";
-import { ArrowUpIcon, ArrowUpRightIcon, CloseIcon } from "./ui/MajesticIcon";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
-import { audioManager } from "../lib/audioManager";
-
-interface MagneticSocialLinkProps {
-  href: string;
-  label: string;
-  target?: string;
-  rel?: string;
-}
-
-function MagneticSocialLink({ href, label, target, rel }: MagneticSocialLinkProps) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  // Motion values for magnetic pull
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const springConfig = { damping: 15, stiffness: 150, mass: 0.5 };
-  const dx = useSpring(x, springConfig);
-  const dy = useSpring(y, springConfig);
-
-  // 3D Tilt based on mouse offset
-  const rotateX = useTransform(dy, [-12, 12], [15, -15]);
-  const rotateY = useTransform(dx, [-12, 12], [-15, 15]);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current.getBoundingClientRect();
-
-    const centerX = left + width / 2;
-    const centerY = top + height / 2;
-
-    const distanceX = clientX - centerX;
-    const distanceY = clientY - centerY;
-
-    // Pull calculations
-    const maxPull = 12;
-    const pullX = (distanceX / (width / 2)) * maxPull;
-    const pullY = (distanceY / (height / 2)) * maxPull;
-
-    x.set(pullX);
-    y.set(pullY);
-    if (!isHovered) setIsHovered(true);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-    setIsHovered(false);
-  };
-
-  return (
-    <div className="relative overflow-visible py-0.5" style={{ perspective: 400 }}>
-      <motion.a
-        ref={ref}
-        href={href}
-        target={target}
-        rel={rel}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          x: dx,
-          y: dy,
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        className="hover:text-ink text-ink-muted transition-colors duration-200 flex items-center gap-1.5 interactive select-none w-fit"
-      >
-        <span 
-          style={{ transform: "translateZ(8px)" }} 
-          className="font-mono text-xs"
-        >
-          {label}
-        </span>
-        <motion.span
-          style={{ transform: "translateZ(16px)" }}
-          animate={{ 
-            rotate: isHovered ? 45 : 0, 
-            scale: isHovered ? 1.15 : 1,
-            x: isHovered ? 2 : 0,
-            y: isHovered ? -2 : 0
-          }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="inline-flex"
-        >
-          <ArrowUpRightIcon size={12} className="w-3 h-3 text-brand-ink" />
-        </motion.span>
-      </motion.a>
-    </div>
-  );
-}
+import { ArrowUpIcon, CloseIcon } from "./ui/MajesticIcon";
+import { motion, AnimatePresence } from "motion/react";
 
 interface FooterProps {
   lang: "vi" | "en";
@@ -125,10 +32,17 @@ const PRIVACY = {
   ],
 };
 
+type FooterLink = { label: string; href: string; section?: string; external?: boolean };
+
+const clock = (timeZone: string) =>
+  new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", timeZone });
+
+const EMAIL = "threebugstudio@gmail.com";
+
 export default function Footer({ lang }: FooterProps) {
   const t = TRANSLATIONS[lang];
-  const [utcTime, setUtcTime] = useState("");
-  const [isHumOn, setIsHumOn] = useState(false);
+  const vi = lang === "vi";
+  const [times, setTimes] = useState({ hcmc: clock("Asia/Ho_Chi_Minh"), utc: clock("UTC") });
   const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   // The contact form's consent line opens this modal
@@ -139,325 +53,154 @@ export default function Footer({ lang }: FooterProps) {
   }, []);
 
   useEffect(() => {
-    setIsHumOn(audioManager.getStatus().hum);
-
-    const handleAudioUpdate = () => {
-      setIsHumOn(audioManager.getStatus().hum);
-    };
-
-    window.addEventListener("three_bugs_audio_update", handleAudioUpdate);
-    return () => {
-      window.removeEventListener("three_bugs_audio_update", handleAudioUpdate);
-    };
+    const id = setInterval(() => setTimes({ hcmc: clock("Asia/Ho_Chi_Minh"), utc: clock("UTC") }), 30_000);
+    return () => clearInterval(id);
   }, []);
 
-  const handleToggleHum = () => {
-    audioManager.toggleHum();
-  };
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setUtcTime(now.toUTCString().replace("GMT", "UTC"));
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleScrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  };
-
-  const handleScrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
-    const element = document.getElementById(targetId);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      window.scrollTo({
-        top: elementPosition - offset,
-        behavior: "smooth"
-      });
-    }
+    const el = document.getElementById(targetId);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
   };
+
+  const columns: { title: string; links: FooterLink[] }[] = [
+    {
+      title: vi ? "Sản phẩm" : "Products",
+      links: [
+        { label: vi ? "Hệ thống theo yêu cầu" : "Custom systems", href: "#app-services-section", section: "app-services-section" },
+        { label: "Workspace", href: "#workspace", section: "workspace" },
+        { label: "3BCAD", href: "#app-opensource-section", section: "app-opensource-section" },
+        { label: "3B Infrastructure", href: "#open-source-3binfrastructure", section: "open-source-3binfrastructure" },
+        { label: vi ? "Mẫu website" : "Website templates", href: "/templates" },
+      ],
+    },
+    {
+      title: vi ? "Tài nguyên" : "Resources",
+      links: [
+        { label: vi ? "Dự án tiêu biểu" : "Selected work", href: "#app-work-section", section: "app-work-section" },
+        { label: vi ? "Quy trình" : "Process", href: "#app-process-section", section: "app-process-section" },
+        { label: vi ? "Bảng giá" : "Pricing", href: "#app-pricing-section", section: "app-pricing-section" },
+        { label: vi ? "Câu hỏi thường gặp" : "FAQ", href: "#app-faq-section", section: "app-faq-section" },
+      ],
+    },
+    {
+      title: vi ? "Studio" : "Company",
+      links: [
+        { label: vi ? "Giới thiệu" : "About", href: "#app-about-section", section: "app-about-section" },
+        { label: vi ? "Đội ngũ" : "Team", href: "#app-team-section", section: "app-team-section" },
+        { label: vi ? "Liên hệ" : "Contact", href: "#app-contact-section", section: "app-contact-section" },
+      ],
+    },
+    {
+      title: vi ? "Mạng xã hội" : "Socials",
+      links: [
+        { label: "GitHub", href: "https://github.com/Three-Bugs-Studio", external: true },
+        { label: "LinkedIn", href: "https://www.linkedin.com/company/three-bugs-studio", external: true },
+        { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61595572553695&locale=vi_VN", external: true },
+        { label: "TikTok", href: "https://www.tiktok.com/@threebugsstudio", external: true },
+        { label: "Instagram", href: "https://www.instagram.com/threebugstudio/", external: true },
+        { label: "Discord", href: "https://discord.gg/WDfhFdtqwv", external: true },
+      ],
+    },
+  ];
+
+  const linkCls = "text-sm text-ink-muted hover:text-ink transition-colors focus-terminal";
 
   return (
-    <footer className="bg-canvas border-t border-line pt-16 md:pt-24 pb-10 md:pb-12 relative overflow-hidden" id="main-footer">
-      {/* Visual Alignment helper lines */}
-      <div className="absolute inset-x-0 bottom-0 h-[1px] bg-brand-orange/20" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 pb-16 border-b border-line">
-          
-          {/* Column 1: Brand & Logo Splash (Grid-Span 6) */}
-          <div className="lg:col-span-6 flex flex-col justify-between items-start">
-            <div className="flex items-center gap-3 mb-6" id="footer-logo-brand">
-              <Logo wordmark className="h-10 md:h-12" />
-            </div>
-
-            <p className="font-display font-light text-xl text-ink-muted max-w-sm leading-relaxed mb-8">
-              {t.footerSlogan.split(".")[0]}.
-              <br />
-              <span className="text-ink font-medium relative">
-                {lang === "vi" ? "Kiến tạo phần mềm bền vững." : "Strong architectural foundations."}
-                <span className="absolute bottom-0.5 left-0 w-full h-[1px] bg-brand-orange/40" />
-              </span>
+    <footer className="bg-canvas border-t border-line pt-14 md:pt-20 overflow-hidden" id="main-footer">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8">
+          {/* Left: mark, promise, one way to start */}
+          <div className="lg:col-span-5 flex flex-col items-start gap-8" id="footer-logo-brand">
+            <Logo wordmark className="h-10 md:h-12" />
+            <p className="font-display font-medium text-3xl md:text-4xl tracking-tight text-ink leading-[1.15] max-w-md [text-wrap:balance]">
+              {vi ? "Một hệ thống trọn gói, từ ý tưởng đến vận hành." : "One complete system, from idea to operation."}
             </p>
-
-            <div className="font-mono text-xs tracking-[0.2em] text-ink-muted uppercase mb-8 select-none border-l border-brand-orange/30 pl-3">
-              Every bug teaches. Every build improves.
-            </div>
-
-            {/* Dynamic UTC Engine Clock & Ambient Hum Toggle */}
-            <div className="flex flex-wrap gap-3">
-              <div className="bg-surface/50 border border-line px-4 py-2.5 rounded-sm flex items-center gap-3 select-none">
-                <span className="w-1.5 h-1.5 bg-brand-orange  " />
-                <span className="font-mono text-xs tracking-widest text-ink-muted uppercase">
-                  {t.footerClock} <span className="text-ink ml-1">{utcTime}</span>
-                </span>
-              </div>
-
-              <button
-                onClick={handleToggleHum}
-                className={`bg-surface/50 border ${isHumOn ? 'border-brand-orange/30 text-ink' : 'border-line text-ink-muted'} px-4 py-2.5 rounded-sm flex items-center gap-3 hover:bg-line/50 transition-all duration-300 interactive select-none cursor-pointer focus-terminal outline-none active:scale-[0.98]`}
-                id="footer-ambient-hum-toggle"
-              >
-                <span className={`relative inline-flex  h-1.5 w-1.5 ${isHumOn ? 'bg-brand-orange ' : 'bg-[#404040]'}`} />
-                <span className="font-mono text-xs tracking-widest uppercase">
-                  {lang === "vi" ? "ÂM NỀN:" : "AMBIENT HUM:"} <span className={isHumOn ? "text-brand-ink font-medium" : "text-ink-muted"}>{isHumOn ? (lang === "vi" ? "BẬT" : "ON") : (lang === "vi" ? "TẤT" : "OFF")}</span>
-                </span>
-              </button>
-            </div>
-          </div>
-
-          {/* Column 2: Navigation map (Grid-Span 3) */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            <span className="font-mono text-xs tracking-widest text-brand-ink uppercase block">
-              // {t.footerSiteIndex}
-            </span>
-            <div className="flex flex-col gap-2.5 font-mono text-xs text-ink-muted">
+            <div className="flex flex-col sm:flex-row gap-3 max-w-md">
               <a
-                href="#hero"
-                onClick={(e) => handleScrollToSection(e, "hero")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
+                href={`mailto:${EMAIL}`}
+                className="flex-1 min-w-0 truncate rounded-full border border-ink/70 px-5 py-3 text-sm text-ink-muted hover:text-ink hover:border-ink transition-colors focus-terminal"
               >
-                <span>{lang === "vi" ? "01 / TRANG CHỦ" : "01 / HOME"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-about-section"
-                onClick={(e) => handleScrollToSection(e, "app-about-section")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "02 / GIỚI THIỆU" : "02 / PHILOSOPHY"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-services-section"
-                onClick={(e) => handleScrollToSection(e, "app-services-section")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "03 / CÔNG NGHỆ & DỊCH VỤ" : "03 / CAPABILITIES"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-work-section"
-                onClick={(e) => handleScrollToSection(e, "app-work-section")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "04 / DỰ ÁN TIÊU BIỂU" : "04 / SELECTED WORK"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-process-section"
-                onClick={(e) => handleScrollToSection(e, "app-process-section")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "05 / QUY TRÌNH PHÁT TRIỂN" : "05 / ENGINEERING FLOW"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-pricing-section"
-                onClick={(e) => handleScrollToSection(e, "app-pricing-section")}
-                className="hover:text-brand-ink text-ink-muted transition-colors flex items-center justify-between group interactive"
-              >
-                <span className="font-semibold">{lang === "vi" ? "06 / BÁO GIÁ 3 PHASE" : "06 / 3-PHASE PRICING"}</span>
-                <span className="text-brand-ink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-team-section"
-                onClick={(e) => handleScrollToSection(e, "app-team-section")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "07 / ĐỘI NGŨ SÁNG LẬP" : "07 / STUDIO FOUNDERS"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="#app-faq-section"
-                onClick={(e) => handleScrollToSection(e, "app-faq-section")}
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "08 / GIẢI ĐÁP THẮC MẮC" : "08 / FAQ RESOLUTIONS"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                {EMAIL}
               </a>
               <a
                 href="#app-contact-section"
-                onClick={(e) => handleScrollToSection(e, "app-contact-section")}
-                className="hover:text-brand-ink text-ink-muted transition-colors flex items-center justify-between group interactive"
+                onClick={(e) => scrollToSection(e, "app-contact-section")}
+                className="rounded-full border border-ink/70 bg-ink px-6 py-3 text-sm text-canvas text-center hover:bg-brand-orange hover:border-brand-orange hover:text-[#090909] transition-colors focus-terminal"
               >
-                <span className="font-semibold">{lang === "vi" ? "09 / LIÊN HỆ ĐẶT HÀNG" : "09 / INQUIRY PORTAL"}</span>
-                <span className="text-brand-ink opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-              </a>
-              <a
-                href="/templates"
-                className="hover:text-ink transition-colors flex items-center justify-between group interactive"
-              >
-                <span>{lang === "vi" ? "10 / MẪU WEBSITE" : "10 / TEMPLATES"}</span>
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                {vi ? "Gửi yêu cầu dự án" : "Start a project"}
               </a>
             </div>
           </div>
 
-          {/* Column 3: Studio Coordinates (Grid-Span 3) */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            <span className="font-mono text-xs tracking-widest text-ink-muted uppercase block">
-              // {t.footerConnectivity}
-            </span>
-            <div className="flex flex-col gap-4">
-              {/* User Requested Slide-In-Top Social Container Card */}
-              <div className="footer-social-card interactive">
-                {/* GitHub Container */}
-                <a href="https://github.com/Three-Bugs-Studio" className="socialContainer containerOne" target="_blank" rel="noreferrer" title="GitHub">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                </a>
-
-                {/* Facebook Container */}
-                <a href="https://www.facebook.com/profile.php?id=61595572553695&locale=vi_VN" className="socialContainer containerSix" target="_blank" rel="noreferrer" title="Facebook @ThreeBugsStudio">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
-                </a>
-
-                {/* LinkedIn Container */}
-                <a href="https://www.linkedin.com/company/three-bugs-studio" className="socialContainer containerSeven" target="_blank" rel="noreferrer" title="LinkedIn @ThreeBugsStudio">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/>
-                  </svg>
-                </a>
-
-                {/* TikTok Container */}
-                <a href="https://www.tiktok.com/@threebugsstudio" className="socialContainer containerFive" target="_blank" rel="noreferrer" title="TikTok @threebugsstudio">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-                  </svg>
-                </a>
-
-                {/* Instagram Container */}
-                <a href="https://www.instagram.com/threebugstudio/" className="socialContainer containerEight" target="_blank" rel="noreferrer" title="Instagram @threebugstudio">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                  </svg>
-                </a>
-
-                {/* Discord Container */}
-                <a href="https://discord.gg/WDfhFdtqwv" className="socialContainer containerTwo" target="_blank" rel="noreferrer" title="Discord">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                  </svg>
-                </a>
-
-                {/* Email Container */}
-                <a href="mailto:threebugstudio@gmail.com" className="socialContainer containerThree" title="Email">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                  </svg>
-                </a>
-
-                {/* Contact Inquiries Container */}
-                <a href="#app-contact-section" className="socialContainer containerFour" title="Contact Inquiries">
-                  <svg className="socialSvg" viewBox="0 0 24 24">
-                    <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
-                  </svg>
-                </a>
+          {/* Right: place and time, then link columns */}
+          <div className="lg:col-span-7 flex flex-col gap-10 md:gap-14">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-[0.18em] text-ink">
+              <div className="md:col-span-2">
+                <div>{vi ? "TP. Hồ Chí Minh, VN" : "Ho Chi Minh City, VN"}</div>
+                <div className="mt-3 tabular-nums">{times.hcmc}</div>
               </div>
-
-              {/* Standard Magnetic Links */}
-              <div className="flex flex-col gap-2 font-mono text-xs pt-1">
-                <MagneticSocialLink href="https://github.com/Three-Bugs-Studio" label="GITHUB REPO" target="_blank" rel="noreferrer" />
-                <MagneticSocialLink href="https://www.linkedin.com/company/three-bugs-studio" label="LINKEDIN COMPANY" target="_blank" rel="noreferrer" />
-                <MagneticSocialLink href="https://www.facebook.com/profile.php?id=61595572553695&locale=vi_VN" label="FACEBOOK FANPAGE" target="_blank" rel="noreferrer" />
-                <MagneticSocialLink href="https://www.tiktok.com/@threebugsstudio" label="TIKTOK @THREEBUGSSTUDIO" target="_blank" rel="noreferrer" />
-                <MagneticSocialLink href="https://www.instagram.com/threebugstudio/" label="INSTAGRAM @THREEBUGSTUDIO" target="_blank" rel="noreferrer" />
-                <MagneticSocialLink href="https://discord.gg/WDfhFdtqwv" label="DISCORD COMMUNITY" target="_blank" rel="noreferrer" />
-                <MagneticSocialLink href="mailto:threebugstudio@gmail.com" label="DIRECT EMAIL" />
+              <div>
+                <div>UTC</div>
+                <div className="mt-3 tabular-nums">{times.utc}</div>
               </div>
             </div>
-          </div>
 
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
+              {columns.map((col) => (
+                <nav key={col.title} aria-label={col.title} className="flex flex-col gap-4">
+                  <h3 className="text-sm text-ink">{col.title}</h3>
+                  <ul className="flex flex-col gap-2.5">
+                    {col.links.map((l) => (
+                      <li key={l.label}>
+                        <a
+                          href={l.href}
+                          {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                          onClick={l.section ? (e) => scrollToSection(e, l.section!) : undefined}
+                          className={linkCls}
+                        >
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Keyboard Shortcuts Accessibility Legend */}
-        <div className="border-t border-line pt-6 pb-2 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs tracking-widest text-ink-muted">
-          <span className="text-brand-ink select-none">{lang === "vi" ? "PHÍM TẮT HỆ THỐNG:" : "SYSTEM SHORTCUTS:"}</span>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 select-none">
-            <span className="flex items-center gap-1.5">
-              <kbd className="bg-surface border border-line px-1.5 py-0.5 rounded text-ink text-xs font-mono shadow-[0_1px_2px_rgba(0,0,0,0.5)]">M</kbd>
-              <span>{lang === "vi" ? "ÂM NỀN" : "AMBIENT HUM"}</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <kbd className="bg-surface border border-line px-1.5 py-0.5 rounded text-ink text-xs font-mono shadow-[0_1px_2px_rgba(0,0,0,0.5)]">L</kbd>
-              <span>{lang === "vi" ? "NGÔN NGỮ" : "LANGUAGE"}</span>
-            </span>
-            <span className="flex items-center gap-1.5">
-              <kbd className="bg-surface border border-line px-1.5 py-0.5 rounded text-ink text-xs font-mono shadow-[0_1px_2px_rgba(0,0,0,0.5)]">H</kbd>
-              <span>{lang === "vi" ? "LÊN ĐẦU TRANG" : "SCROLL TO TOP"}</span>
-            </span>
-          </div>
+        {/* Oversized wordmark, the signature of the reference footer */}
+        <div
+          aria-hidden="true"
+          className="mt-16 md:mt-24 font-display font-semibold text-ink leading-[0.8] tracking-[-0.05em] whitespace-nowrap select-none text-[20vw] lg:text-[17vw] xl:text-[14.5rem] -mx-1"
+        >
+          Three Bugs
         </div>
 
-        {/* Bottom Sub-bar */}
-        <div className="pt-8 flex flex-col lg:flex-row items-center justify-between gap-6 font-mono text-xs tracking-wider text-ink-muted uppercase">
+        <div className="mt-8 py-6 border-t border-line flex flex-col lg:flex-row items-center justify-between gap-4 font-mono text-xs tracking-wider text-ink-muted uppercase">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-center lg:text-left">
             <span>{t.footerCopyright}</span>
             <span className="hidden md:inline text-line">|</span>
             {/* Owner contact: the studio is not a registered business yet, so there is no tax ID to show */}
-            <span className="normal-case">
-              TP. Hồ Chí Minh · threebugstudio@gmail.com · 0392.996.307
-            </span>
-            <span className="hidden md:inline text-line">|</span>
-            <span className="text-ink-muted">{lang === "vi" ? "THIẾT KẾ & PHÁT TRIỂN BỞI THREE BUGS STUDIO" : "DESIGNED & ENGINEERED BY THREE BUGS STUDIO"}</span>
+            <span className="normal-case">TP. Hồ Chí Minh · {EMAIL} · 0392.996.307</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {/* Privacy & Terms Modal Trigger */}
-            <button
-              onClick={() => setIsTermsOpen(true)}
-              className="whitespace-nowrap hover:text-brand-ink text-ink-muted transition-colors duration-200 cursor-pointer font-mono text-xs uppercase interactive"
-            >
-              {lang === "vi" ? "Bảo mật & Điều khoản" : "Privacy & Terms"}
+            <button onClick={() => setIsTermsOpen(true)} className="whitespace-nowrap hover:text-brand-ink transition-colors cursor-pointer font-mono text-xs uppercase focus-terminal">
+              {vi ? "Bảo mật & Điều khoản" : "Privacy & Terms"}
             </button>
-
-            {/* Return to top */}
             <button
-              onClick={handleScrollToTop}
-              className="whitespace-nowrap flex items-center gap-2 group hover:text-brand-ink text-ink hover:bg-brand-orange/5 transition-all duration-300 cursor-pointer border border-line hover:border-brand-orange/30 px-3.5 py-2 rounded-sm bg-surface/50 interactive"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="whitespace-nowrap flex items-center gap-2 hover:text-brand-ink text-ink transition-colors cursor-pointer border border-line px-3.5 py-2 rounded-sm bg-surface/50 focus-terminal"
               aria-label="Scroll to top"
               id="scroll-to-top-btn"
             >
               <span>{t.footerBackToTop}</span>
-              <ArrowUpIcon size={12} className="w-3 h-3 group-hover:-translate-y-0.5 transition-transform text-brand-ink" />
+              <ArrowUpIcon size={12} className="w-3 h-3 text-brand-ink" />
             </button>
           </div>
         </div>
-
       </div>
 
       {/* Privacy Policy & Terms of Service Modal */}
