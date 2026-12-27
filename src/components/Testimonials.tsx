@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { TESTIMONIALS_DATA, TRANSLATIONS } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeftIcon, ChevronRightIcon } from "./ui/MajesticIcon";
-import AnimIcon from "./ui/AnimIcon";
+import TwoTone from "./ui/TwoTone";
 
 interface TestimonialsProps {
   lang: "vi" | "en";
@@ -30,16 +30,12 @@ export default function Testimonials({ lang }: TestimonialsProps) {
 
       <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center">
         
-        {/* Animated Customer Review GIF Icon */}
-        <div className="customer-review-anim-container relative w-14 h-14 md:w-16 md:h-16 p-1.5  bg-brand-orange/15 border border-brand-orange/30  flex items-center justify-center shrink-0 overflow-hidden mb-8">
-          <AnimIcon name="review" title={lang === "vi" ? "Đánh giá khách hàng" : "Customer reviews"} className="w-full h-full" />
-        </div>
+        <h2 className="font-display font-semibold text-4xl md:text-6xl tracking-[-0.03em] leading-[1.05] text-ink mb-12 md:mb-16 [text-wrap:balance]">
+          <TwoTone text={t.testimonialsHeading} />
+        </h2>
 
         {/* Dynamic Testimonial Card */}
-        <div className="min-h-[220px] md:min-h-[200px] flex items-center justify-center relative">
-          <div className="absolute -top-10 left-1/2 -translate-x-1/2 font-display text-8xl text-brand-ink/15 select-none pointer-events-none font-bold">
-            “
-          </div>
+        <div className="w-full rounded-3xl border border-line bg-surface px-6 py-10 md:px-16 md:py-16 min-h-[220px] md:min-h-[200px] flex items-center justify-center relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeIdx}
