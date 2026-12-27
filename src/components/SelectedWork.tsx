@@ -14,6 +14,7 @@ import Lightbox from "./Lightbox";
 import randomPhiTruongStore from "@/assets/randomphitruongstore.webp";
 import h1tAppPreview from "@/assets/lehongkhanh/app/h1t_app_preview.webp";
 import BlurUpImage from "./BlurUpImage";
+import TwoTone from "./ui/TwoTone";
 import MagnifyingLens from "./MagnifyingLens";
 
 interface SelectedWorkProps {
@@ -49,7 +50,7 @@ export default function SelectedWork({ lang }: SelectedWorkProps) {
               <span className="h-[1px] w-12 bg-line" />
             </div>
             <h2 className="font-display font-medium text-4xl md:text-6xl tracking-tight text-ink leading-[1.05]">
-              {t.workHeading}
+              <TwoTone text={t.workHeading} />
             </h2>
           </div>
           <p className="font-mono text-xs text-ink-muted max-w-xs leading-relaxed">

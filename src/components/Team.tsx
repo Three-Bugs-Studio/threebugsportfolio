@@ -97,7 +97,7 @@ export default function Team({ lang }: TeamProps) {
           </span>
           <h2 className="font-display font-semibold text-4xl md:text-6xl tracking-tight leading-[1.1] text-ink">
             <span className="block text-ink-muted">{lang === "vi" ? "Những con người" : "The humans"}</span>
-            {lang === "vi" ? "đằng sau hệ thống" : "behind the systems"}
+            <span className="text-brand-ink">{lang === "vi" ? "đằng sau hệ thống" : "behind the systems"}</span>
           </h2>
 
           <div className="mt-8 space-y-5 text-base text-ink-muted font-light leading-relaxed">

@@ -9,6 +9,7 @@ import {
   UserIcon,
 } from "./ui/MajesticIcon";
 import { SiZalo } from "react-icons/si";
+import TwoTone from "./ui/TwoTone";
 
 interface ContactProps {
   lang: "vi" | "en";
@@ -234,7 +235,7 @@ export default function Contact({ lang }: ContactProps) {
               </div>
 
               <h2 className="font-display font-medium text-4xl md:text-5xl tracking-tight text-ink leading-[1.1] mb-6">
-                {t.contactHeading}
+                <TwoTone text={t.contactHeading} />
               </h2>
               
               <p className="font-sans text-sm md:text-base text-ink-muted font-light leading-relaxed max-w-sm mb-8">

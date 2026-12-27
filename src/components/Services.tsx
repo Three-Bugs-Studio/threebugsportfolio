@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ChevronRightIcon } from "./ui/MajesticIcon";
 
 import AnimIcon, { AnimIconName } from "./ui/AnimIcon";
+import TwoTone from "./ui/TwoTone";
 
 interface ServicesProps {
   lang: "vi" | "en";
@@ -51,7 +52,7 @@ export default function Services({ lang }: ServicesProps) {
           <div className="lg:col-span-4 flex flex-col justify-between">
             <motion.div variants={itemVariants}>
               <h2 className="font-display font-medium text-4xl md:text-5xl tracking-tight text-ink leading-[1.1] mb-6 [text-wrap:balance]">
-                {t.servicesHeading}
+                <TwoTone text={t.servicesHeading} />
               </h2>
               <p className="font-sans text-sm md:text-base text-ink-muted font-light leading-relaxed max-w-sm">
                 {lang === "vi" 
@@ -109,9 +110,9 @@ export default function Services({ lang }: ServicesProps) {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-5">
                       {/* Service Animated Icon Container */}
-                      <div className={`services-anim-icon-container relative w-12 h-12 md:w-14 md:h-14 p-1.5  border transition-all duration-500 flex items-center justify-center shrink-0 overflow-hidden ${
+                      <div className={`services-anim-icon-container relative w-14 h-14 md:w-16 md:h-16 p-2 rounded-2xl  border transition-all duration-500 flex items-center justify-center shrink-0 overflow-hidden ${
                         isActive
-                          ? "bg-brand-orange/15 border-brand-orange  scale-105"
+                          ? "bg-brand-orange/15 border-brand-orange"
                           : "bg-surface border-line group-hover:border-brand-orange/40 "
                       }`}>
                         <AnimIcon name={animIconMap[service.iconName] ?? "design"} title={service.title} className="w-full h-full" />

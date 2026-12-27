@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import TwoTone from "./ui/TwoTone";
 import sketchImg from "@/assets/3bcad/sketch.webp";
 import demoImg from "@/assets/3binfrastructure/demo.webp";
 import workspaceImg from "@/assets/workspace/dashboard.webp";
@@ -190,7 +191,40 @@ function LaunchPanel({ product, name, vi }: { product: Product; name: string; vi
   );
 }
 
-function ProductCard({ product, index, lang }: { product: Product; index: number; lang: "vi" | "en" }) {
+const CARD = "bg-surface border border-line rounded-3xl overflow-hidden scroll-mt-24";
+const BTN = "font-mono text-xs uppercase tracking-widest text-center px-6 py-3.5 rounded-full focus-terminal";
+const BTN_MAIN = `btn-stacked ${BTN} bg-brand-orange text-[#090909] font-semibold`;
+const BTN_LINE = `btn-stacked ${BTN} border border-line text-ink`;
+
+function Features({ items }: { items: string[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink-muted leading-relaxed">
+      {items.map((f) => (
+        <li key={f} className="flex gap-2">
+          <span className="text-brand-ink" aria-hidden="true">—</span>
+          {f}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Label row: "P-01 / NAME" on the left, a release tag or status on the right.
+function CardLabel({ n, name, right }: { n: number; name: string; right?: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-[0.25em]">
+      <span className="whitespace-nowrap">
+        <span className="text-brand-ink font-semibold">P-0{n}</span>
+        <span className="mx-3 text-ink-muted">/</span>
+        <span className="text-ink">{name}</span>
+      </span>
+      {right}
+    </div>
+  );
+}
+
+// `featured` puts the picture beside the text (the lead product); otherwise the picture sits on top.
+function ProductCard({ product, index, lang, featured = false }: { product: Product; index: number; lang: "vi" | "en"; featured?: boolean }) {
   const vi = lang === "vi";
   const c = product[lang];
   const release = useLatestRelease(product.releases);
@@ -199,165 +233,136 @@ function ProductCard({ product, index, lang }: { product: Product; index: number
     : "";
 
   return (
-    <article id={product.id} className="bg-canvas flex flex-col scroll-mt-24">
-      <div className="flex items-center justify-between gap-4 px-5 md:px-6 py-3 border-b border-line font-mono text-xs uppercase tracking-[0.25em]">
-        <span>
-          <span className="text-brand-ink font-semibold">P-0{index + 1}</span>
-          <span className="mx-3 text-ink-muted">/</span>
-          <span className="text-ink">{c.name}</span>
-        </span>
-        {release && (
-          <a
-            href={release.url}
-            target="_blank"
-            rel="noreferrer"
-            title={vi ? `Phát hành ${releaseDate}` : `Released ${releaseDate}`}
-            className="text-ink-muted hover:text-brand-ink transition-colors focus-terminal"
-          >
-            {release.tag} · {releaseDate} ↗
-          </a>
-        )}
-      </div>
+    <article id={product.id} className={`${CARD} ${featured ? "grid lg:grid-cols-2" : "flex flex-col"}`}>
+      <img
+        src={product.image}
+        alt={c.alt}
+        loading="lazy"
+        width={1400}
+        height={900}
+        className={
+          featured
+            ? "w-full h-full min-h-[16rem] object-cover object-top-left border-b lg:border-b-0 lg:border-r border-line"
+            : "w-full aspect-[16/9] object-cover object-top border-b border-line"
+        }
+      />
 
-      <img src={product.image} alt={c.alt} loading="lazy" width={1400} height={900} className="w-full aspect-[16/9] object-cover object-top border-b border-line" />
+      <div className="p-6 md:p-8 flex flex-col gap-6 flex-1">
+        <CardLabel
+          n={index + 1}
+          name={c.name}
+          right={
+            release && (
+              <a
+                href={release.url}
+                target="_blank"
+                rel="noreferrer"
+                title={vi ? `Phát hành ${releaseDate}` : `Released ${releaseDate}`}
+                className="text-ink-muted hover:text-brand-ink transition-colors focus-terminal"
+              >
+                {release.tag} · {releaseDate} ↗
+              </a>
+            )
+          }
+        />
 
-      <div className="p-5 md:p-6 flex flex-col gap-5 flex-1">
-        <h3 className="font-display font-semibold text-xl md:text-2xl tracking-tight text-ink leading-snug [text-wrap:balance]">{c.heading}</h3>
+        <h3 className="font-display font-semibold text-2xl md:text-3xl tracking-tight text-ink leading-[1.2] [text-wrap:balance]">{c.heading}</h3>
 
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-ink-muted">
-          {c.features.map((f) => (
-            <li key={f} className="flex gap-2">
-              <span className="text-brand-ink" aria-hidden="true">—</span>
-              {f}
-            </li>
-          ))}
-        </ul>
+        <Features items={c.features} />
 
         <p className="font-mono text-xs text-ink-muted">{product.stack.join(" · ")}</p>
 
-        {(product.productHunt || product.unikorn) && (
-          <LaunchPanel product={product} name={c.name} vi={vi} />
-        )}
+        {(product.productHunt || product.unikorn) && <LaunchPanel product={product} name={c.name} vi={vi} />}
 
-        <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-1">
-          <a
-            href={release?.url ?? product.primaryHref}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 bg-brand-orange text-[#090909] font-semibold focus-terminal"
-          >
+        <p className="mt-auto text-xs text-ink-muted leading-relaxed">{c.note}</p>
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+          <a href={release?.url ?? product.primaryHref} target="_blank" rel="noreferrer" className={BTN_MAIN}>
             {release ? (vi ? `Tải ${release.tag}` : `Download ${release.tag}`) : c.primaryLabel} ↗
           </a>
           {product.docs && (
-            <a
-              href={product.docs}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 border border-line text-ink focus-terminal"
-            >
+            <a href={product.docs} target="_blank" rel="noreferrer" className={BTN_LINE}>
               {vi ? "Hướng dẫn" : "Guide"} ↗
             </a>
           )}
-          <a
-            href={product.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 border border-line text-ink focus-terminal"
-          >
+          <a href={product.repo} target="_blank" rel="noreferrer" className={BTN_LINE}>
             GitHub ↗
           </a>
         </div>
-        <p className="text-xs text-ink-muted -mt-1">{c.note}</p>
       </div>
     </article>
   );
 }
 
-// Three Bugs Workspace: a closed product (no repo), so it gets its own wide card instead of a GitHub one.
+// Three Bugs Workspace: a closed product (no repo), so it has no GitHub button.
 function WorkspaceCard({ lang }: { lang: "vi" | "en" }) {
   const vi = lang === "vi";
   const features = vi
     ? ["Bảng công việc cho cả nhóm", "Khách xem tiến độ trực tiếp", "Khách duyệt bằng văn bản", "GitHub, Vercel, Netlify"]
     : ["One board for the team", "Clients follow progress live", "Written client approvals", "GitHub, Vercel, Netlify"];
-  const name = "Three Bugs Workspace";
   return (
-    <article id="workspace" className="bg-canvas grid lg:grid-cols-2 scroll-mt-24 border-t border-line">
-      <div className="flex flex-col">
-        <div className="flex items-center justify-between gap-4 px-5 md:px-6 py-3 border-b border-line font-mono text-xs uppercase tracking-[0.25em]">
-          <span>
-            <span className="text-brand-ink font-semibold">P-03</span>
-            <span className="mx-3 text-ink-muted">/</span>
-            <span className="text-ink">{name}</span>
-          </span>
-          <span className="text-ink-muted">{vi ? "Mới ra mắt" : "New"}</span>
-        </div>
-        <div className="p-5 md:p-6 flex flex-col gap-5 flex-1">
-          <h3 className="font-display font-semibold text-xl md:text-2xl tracking-tight text-ink leading-snug [text-wrap:balance]">
-            {vi ? "Bạn quản lý dự án. Khách của bạn thấy nó chuyển động." : "You run the project. Your client sees it move."}
-          </h3>
-          <p className="text-sm text-ink-muted leading-relaxed">
-            {vi
-              ? "Một bảng cho đội ngũ, một góc nhìn rõ ràng cho khách. Bớt những tin nhắn hỏi \"có tin gì chưa?\"."
-              : "One board for your team. One clear view for your client. Fewer \u201cany news?\u201d messages for everybody."}
-          </p>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-ink-muted">
-            {features.map((f) => (
-              <li key={f} className="flex gap-2">
-                <span className="text-brand-ink" aria-hidden="true">—</span>
-                {f}
-              </li>
-            ))}
-          </ul>
-          <p className="font-mono text-xs text-ink-muted">Next.js · GitHub · Vercel · Netlify</p>
-          <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-1">
-            <a href={WORKSPACE_URL} target="_blank" rel="noreferrer" className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 bg-brand-orange text-[#090909] font-semibold focus-terminal">
-              {vi ? "Mở Workspace" : "Open Workspace"} ↗
-            </a>
-            <a href={`${WORKSPACE_URL}register`} target="_blank" rel="noreferrer" className="btn-stacked font-mono text-xs uppercase tracking-widest text-center px-5 py-3 border border-line text-ink focus-terminal">
-              {vi ? "Tạo workspace" : "Create workspace"} ↗
-            </a>
-          </div>
-        </div>
-      </div>
+    <article id="workspace" className={`${CARD} flex flex-col`}>
       <img
         src={workspaceImg}
         alt={vi ? "Bảng điều khiển của Three Bugs Workspace: việc đã xong mỗi ngày, lịch hạn chót và những việc chờ khách trả lời" : "The Three Bugs Workspace dashboard: finished tasks per day, a calendar with due dates and what waits for a client answer"}
         loading="lazy"
         width={2560}
         height={2120}
-        className="w-full h-full max-h-[34rem] object-cover object-top-left border-t lg:border-t-0 lg:border-l border-line"
+        className="w-full aspect-[16/9] object-cover object-top-left border-b border-line"
       />
+      <div className="p-6 md:p-8 flex flex-col gap-6 flex-1">
+        <CardLabel n={3} name="Three Bugs Workspace" right={<span className="text-ink-muted">{vi ? "Mới ra mắt" : "New"}</span>} />
+        <h3 className="font-display font-semibold text-2xl md:text-3xl tracking-tight text-ink leading-[1.2] [text-wrap:balance]">
+          {vi ? "Bạn quản lý dự án. Khách của bạn thấy nó chuyển động." : "You run the project. Your client sees it move."}
+        </h3>
+        <p className="text-sm text-ink-muted leading-relaxed">
+          {vi
+            ? "Một bảng cho đội ngũ, một góc nhìn rõ ràng cho khách. Bớt những tin nhắn hỏi \"có tin gì chưa?\"."
+            : "One board for your team. One clear view for your client. Fewer \u201cany news?\u201d messages for everybody."}
+        </p>
+        <Features items={features} />
+        <p className="font-mono text-xs text-ink-muted">Next.js · GitHub · Vercel · Netlify</p>
+        <div className="mt-auto flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+          <a href={WORKSPACE_URL} target="_blank" rel="noreferrer" className={BTN_MAIN}>
+            {vi ? "Mở Workspace" : "Open Workspace"} ↗
+          </a>
+          <a href={`${WORKSPACE_URL}register`} target="_blank" rel="noreferrer" className={BTN_LINE}>
+            {vi ? "Tạo workspace" : "Create workspace"} ↗
+          </a>
+        </div>
+      </div>
     </article>
   );
 }
 
-// Studio products: both open-source projects as two compact "product file" cards side by side.
+// Studio products: 3BCAD as the wide lead card, then 3B Infrastructure and Workspace as an even pair.
 export default function OpenSource({ lang }: { lang: "vi" | "en" }) {
   const vi = lang === "vi";
+  const [lead, ...rest] = PRODUCTS;
   return (
-    <section className="py-16 md:py-20 bg-canvas">
-      <div className="max-w-7xl mx-auto px-4 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+    <section className="py-16 md:py-24 bg-canvas">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-brand-ink">
               {vi ? "Sản phẩm của studio" : "Studio products"}
             </span>
-            <h2 className="font-display font-semibold text-3xl md:text-5xl tracking-tight text-ink leading-[1.1] mt-4 [text-wrap:balance]">
-              {vi ? "Ngoài làm cho khách, chúng tôi tự xây sản phẩm." : "Beyond client work, we build our own products."}
+            <h2 className="font-display font-semibold text-4xl md:text-6xl tracking-[-0.03em] text-ink leading-[1.05] mt-5 max-w-3xl [text-wrap:balance]">
+              <TwoTone text={vi ? "Ngoài làm cho khách, chúng tôi tự xây sản phẩm." : "Beyond client work, we build our own products."} />
             </h2>
           </div>
-          <p className="text-sm md:text-base text-ink-muted font-light leading-relaxed max-w-sm">
+          <p className="text-base text-ink-muted font-light leading-relaxed max-w-sm">
             {vi ? "Hai dự án mã nguồn mở trên GitHub, và một nền tảng để studio cùng khách theo dõi dự án." : "Two open-source projects on GitHub, and a platform for studios and their clients to follow a project."}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-px bg-line border border-line">
-          {PRODUCTS.map((p, i) => (
-            <ProductCard key={p.id} product={p} index={i} lang={lang} />
-          ))}
-        </div>
-        <div className="border border-t-0 border-line">
-          <WorkspaceCard lang={lang} />
+        <div className="flex flex-col gap-6 md:gap-8">
+          <ProductCard product={lead} index={0} lang={lang} featured />
+          <div className="grid lg:grid-cols-2 gap-6 md:gap-8">
+            {rest.map((p, i) => (
+              <ProductCard key={p.id} product={p} index={i + 1} lang={lang} />
+            ))}
+            <WorkspaceCard lang={lang} />
+          </div>
         </div>
       </div>
     </section>
