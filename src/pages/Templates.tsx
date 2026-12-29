@@ -38,6 +38,11 @@ export default function Templates() {
     localStorage.setItem("three_bugs_lang", lang);
     document.documentElement.lang = lang;
     document.title = vi ? "Mẫu Website | Three Bugs Studio" : "Website Templates | Three Bugs Studio";
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", "https://3bstudio.me/templates");
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", "https://3bstudio.me/templates");
   }, [lang, vi]);
 
   return (
