@@ -88,7 +88,7 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
                 className={`p-3 rounded-sm border transition-all duration-200 ${
                   isLight
                     ? "bg-blue-50/70 border-blue-200/80 text-slate-900"
-                    : "bg-[#0c1220]/90 border-[#0068FF]/30 text-ink"
+                    : "bg-[#0c1220]/90 border-line text-ink"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -108,14 +108,14 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
                     href="https://zalo.me/0392996307"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#0068FF] to-[#0084FF] hover:from-[#0058e6] hover:to-[#0074e6] text-white py-2 px-3 rounded-sm font-mono text-xs font-bold   transition-all active:scale-95"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 btn-stacked focus-terminal bg-ink text-canvas hover:opacity-90 py-2 px-3 rounded-sm font-mono text-xs font-bold   transition-all active:scale-95"
                   >
                     <SiZalo className="w-3.5 h-3.5 shrink-0" />
                     <span>Zalo Chat</span>
                   </a>
                   <a
                     href="tel:0392996307"
-                    className={`inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-all active:scale-95 ${
+                    className={`btn-stacked focus-terminal inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-all active:scale-95 ${
                       isLight
                         ? "bg-white border-slate-300 text-slate-800 hover:border-brand-orange"
                         : "bg-surface border-line text-ink hover:border-brand-orange/40 hover:text-brand-ink"
@@ -133,7 +133,7 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
                 className={`p-3 rounded-sm border transition-all duration-200 ${
                   isLight
                     ? "bg-blue-50/70 border-blue-200/80 text-slate-900"
-                    : "bg-[#0c1220]/90 border-[#0068FF]/30 text-ink"
+                    : "bg-[#0c1220]/90 border-line text-ink"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -153,14 +153,14 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
                     href="https://zalo.me/0867474204"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#0068FF] to-[#0084FF] hover:from-[#0058e6] hover:to-[#0074e6] text-white py-2 px-3 rounded-sm font-mono text-xs font-bold   transition-all active:scale-95"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 btn-stacked focus-terminal bg-ink text-canvas hover:opacity-90 py-2 px-3 rounded-sm font-mono text-xs font-bold   transition-all active:scale-95"
                   >
                     <SiZalo className="w-3.5 h-3.5 shrink-0" />
                     <span>Zalo Chat</span>
                   </a>
                   <a
                     href="tel:0867474204"
-                    className={`inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-all active:scale-95 ${
+                    className={`btn-stacked focus-terminal inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-all active:scale-95 ${
                       isLight
                         ? "bg-white border-slate-300 text-slate-800 hover:border-brand-orange"
                         : "bg-surface border-line text-ink hover:border-brand-orange/40 hover:text-brand-ink"
@@ -178,7 +178,7 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
                 className={`p-3 rounded-sm border transition-all duration-200 ${
                   isLight
                     ? "bg-blue-50/70 border-blue-200/80 text-slate-900"
-                    : "bg-[#0c1220]/90 border-[#0068FF]/30 text-ink"
+                    : "bg-[#0c1220]/90 border-line text-ink"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -198,14 +198,14 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
                     href="https://zalo.me/0359708826"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#0068FF] to-[#0084FF] hover:from-[#0058e6] hover:to-[#0074e6] text-white py-2 px-3 rounded-sm font-mono text-xs font-bold   transition-all active:scale-95"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 btn-stacked focus-terminal bg-ink text-canvas hover:opacity-90 py-2 px-3 rounded-sm font-mono text-xs font-bold   transition-all active:scale-95"
                   >
                     <SiZalo className="w-3.5 h-3.5 shrink-0" />
                     <span>Zalo Chat</span>
                   </a>
                   <a
                     href="tel:0359708826"
-                    className={`inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-all active:scale-95 ${
+                    className={`btn-stacked focus-terminal inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-all active:scale-95 ${
                       isLight
                         ? "bg-white border-slate-300 text-slate-800 hover:border-brand-orange"
                         : "bg-surface border-line text-ink hover:border-brand-orange/40 hover:text-brand-ink"
@@ -260,7 +260,7 @@ export default function QuickContactWidget({ lang, theme = "dark" }: QuickContac
         onClick={() => toggleOpen()}
         aria-label={lang === "vi" ? "Mở hộp thoại liên hệ nhanh" : "Open quick contact widget"}
         aria-expanded={isOpen}
-        className="relative flex items-center gap-2.5 bg-brand-orange hover:bg-brand-orange/95 text-[#090909] font-mono text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-sm shadow-2xl shadow-brand-orange/20 cursor-pointer interactive border-2 border-[#090909]/40 focus-terminal outline-none"
+        className="btn-stacked relative flex items-center gap-2.5 bg-brand-orange text-[#090909] font-mono text-xs font-bold uppercase tracking-wider pl-6 pr-4 py-3.5 cursor-pointer interactive focus-terminal"
       >
         <span className="h-2 w-2  bg-white  shrink-0" />
         {isOpen ? (
