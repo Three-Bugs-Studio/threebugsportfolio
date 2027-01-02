@@ -39,9 +39,9 @@ function Cube({ className, solid = false }: { className: string; solid?: boolean
 // Three cubes, three bugs.
 function Shapes() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
       <Cube className="right-[3%] top-2 w-28 lg:w-40" />
-      <Cube className="right-[19%] top-[36%] w-14 lg:w-20" solid />
+      <Cube className="hidden xl:block right-[19%] top-[36%] w-20" solid />
       <Cube className="right-[5%] top-[52%] w-9 lg:w-12" />
     </div>
   );
