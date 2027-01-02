@@ -267,6 +267,16 @@ html.light .faq-item-box {
 
   --color-brand-orange: #FF6A00;
 
+  /* Logo style: flat faces and hard edges, no rounded corners (rounded-full dots stay round). */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
   /* Theme tokens for new code: bg-canvas, bg-surface, text-ink, text-ink-muted, text-brand-ink, border-line.
      Values switch with html.light above, so components need no light-mode overrides.
      See design-system/three-bugs-studio/MASTER.md. */
@@ -440,46 +450,67 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
-/* Corporate buttons: square, top-left chamfer like the logo plate, colour-only hover.
-   Outline buttons (.border) redraw the cut edge with a gradient so the border stays closed. */
+/* Buttons are blocks cut like the logo cube: flat face, orange side on the left and bottom,
+   and a dark seam between the two. The sides are borders, so the label stays centred on the face.
+   Spacing is set here, not per button, so every label gets the same room. */
 .btn-stacked {
-  --btn-cut: 10px;
-  --btn-edge: var(--line);
+  --d: 6px;
+  --side: var(--color-brand-orange);
   border-radius: 0 !important;
-  clip-path: polygon(var(--btn-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--btn-cut));
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+  border-style: solid;
+  border-left: var(--d) solid var(--side);
+  border-bottom: var(--d) solid var(--side);
+  clip-path: polygon(var(--d) 0, 100% 0, 100% calc(100% - var(--d)), calc(100% - var(--d)) 100%, 0 100%, 0 var(--d));
+  box-shadow: inset 2px -2px 0 var(--bg-dark) !important;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.25rem;
+  column-gap: 0.625rem;
+  line-height: 1.5;
+  text-align: center;
+  transition: background-color .2s, color .2s, border-color .2s !important;
 }
+.btn-stacked:hover { --side: var(--text-light); }
 
-.btn-stacked.border {
-  background-image: linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--btn-edge) calc(50% - 0.75px),
-                    var(--btn-edge) calc(50% + 0.75px), transparent calc(50% + 0.75px));
-  background-size: var(--btn-cut) var(--btn-cut);
-  background-position: top left;
-  background-repeat: no-repeat;
-  background-origin: border-box;
-}
-
-/* --line is the divider colour (10-12% alpha): too faint for a button edge. Half the text colour clears 3:1 in both themes. */
-.btn-stacked.border-line {
-  --btn-edge: color-mix(in srgb, currentColor 50%, transparent);
-  border-color: var(--btn-edge);
-}
-
-.btn-stacked.border:hover {
-  --btn-edge: currentColor;
-  border-color: currentColor !important;
-}
-
+.btn-stacked.bg-brand-orange { --side: var(--text-light); }
 .btn-stacked.bg-brand-orange:hover {
+  --side: var(--color-brand-orange);
   background-color: var(--text-light) !important;
   color: var(--bg-dark) !important;
 }
 
-/* clip-path would hide an outside focus ring, so draw it inside */
-.btn-stacked.focus-terminal:focus-visible,
-.btn-stacked:focus-visible {
-  outline-offset: -5px !important;
-  box-shadow: none !important;
+/* --line is the divider colour (10-12% alpha): too faint for a button edge. Half the text colour clears 3:1 in both themes. */
+.btn-stacked.border-line {
+  border-top-color: color-mix(in srgb, currentColor 50%, transparent);
+  border-right-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.btn-stacked.border:hover {
+  border-top-color: currentColor !important;
+  border-right-color: currentColor !important;
+}
+
+/* header buttons sit beside the small VI/EN and theme controls */
+#card-nav-menu-btn, #card-nav-cta-btn { min-height: 2.5rem; padding: 0.375rem 1rem; }
+
+/* clip-path would hide an outside focus ring, so draw it inside, in the text colour so it shows on orange too */
+.btn-stacked:focus-visible { outline-color: currentColor !important; outline-offset: -5px !important; }
+
+/* Cards: the same side faces, drawn outside so images inside are not covered. */
+.iso-block {
+  --side: var(--color-brand-orange);
+  border: 2px solid var(--text-light);
+  box-shadow: -8px 8px 0 var(--side);
+}
+.iso-block-quiet { --side: color-mix(in srgb, var(--color-brand-orange) 35%, var(--bg-dark)); }
+html.light .iso-block-quiet { --side: color-mix(in srgb, var(--color-brand-orange) 45%, #fff); }
+
+/* Isometric guide lines (30 degrees, as the cube is drawn), fading out downwards */
+.iso-grid {
+  --g: color-mix(in srgb, var(--text-light) 7%, transparent);
+  background-image:
+    repeating-linear-gradient(30deg, var(--g) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(150deg, var(--g) 0 1px, transparent 1px 48px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
+          mask-image: linear-gradient(to bottom, #000 20%, transparent 85%);
 }
 
 /* User Requested Cyber Math Matrix Hero Background Animation */
@@ -755,6 +786,8 @@ h1, h2, h3 {
 .focus-terminal:focus-visible {
   outline: 2px solid #FF6A00 !important;
   outline-offset: 3px !important;
+}
+.focus-terminal:not(.btn-stacked):focus-visible {
   box-shadow: 0 0 12px rgba(255, 106, 0, 0.5) !important;
 }
 
@@ -875,42 +908,6 @@ html.light .member-tag {
 @keyframes av-jit{0%{transform:translateX(-2px)}20%{transform:none}50%{transform:translateX(2px)}70%,100%{transform:none}}
 @keyframes av-gh{0%{opacity:.75;transform:translateX(5px);clip-path:inset(12% 0 70% 0)}25%{opacity:.75;transform:translateX(-6px);clip-path:inset(44% 0 38% 0)}50%{opacity:.6;transform:translateX(4px);clip-path:inset(72% 0 10% 0)}75%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.av .av-fig,.av .av-gh{animation:none!important}}
-
-/* Header logo boot sequence: plays once on load, ends on the static logo */
-.logo-boot .lb-ghost { opacity: 0; }
-.logo-boot .lb-l,
-.logo-boot .lb-r,
-.logo-boot .lb-letters,
-.logo-boot .lb-ghost,
-.logo-boot .lb-word { transform-box: fill-box; }
-.logo-boot .lb-l { animation: lb-l 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
-.logo-boot .lb-r { animation: lb-r 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both; }
-.logo-boot .lb-letters { animation: lb-reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both, lb-flicker 0.5s steps(1, end) 0.3s both; }
-.logo-boot .lb-ghost { animation: lb-reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both, lb-ghost 0.5s steps(1, end) 0.3s both; }
-.logo-boot .lb-ant { stroke-dasharray: 1; animation: lb-draw 0.3s ease-out 0.75s both; }
-.logo-boot .lb-plate { stroke-dasharray: 1; animation: lb-draw 0.5s ease-out 0.85s both; }
-.logo-boot .lb-fill { animation: lb-fade 0.4s ease-out 1.1s both; }
-.logo-boot .lb-word { animation: lb-type 0.5s steps(10, end) 1.1s both; }
-
-@keyframes lb-l { from { transform: translateX(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes lb-r { from { transform: translateX(14px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes lb-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes lb-flicker { 0% { opacity: 1; } 20% { opacity: 0.3; } 30% { opacity: 1; } 55% { opacity: 0.6; } 65%, 100% { opacity: 1; } }
-@keyframes lb-ghost {
-  0% { opacity: 0; transform: none; }
-  10% { opacity: 0.8; transform: translate(3px, -1px); }
-  25% { transform: translate(-4px, 1px); }
-  40% { transform: translate(2px, 1px); }
-  60% { opacity: 0.5; transform: translate(-2px, 0); }
-  80%, 100% { opacity: 0; transform: none; }
-}
-@keyframes lb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes lb-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .logo-boot * { animation: none !important; }
-}
 
 /* Global Prefers-Reduced-Motion Accessibility Support */
 @media (prefers-reduced-motion: reduce) {
