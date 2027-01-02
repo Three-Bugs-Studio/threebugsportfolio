@@ -285,10 +285,10 @@ export default function Contact({ lang }: ContactProps) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-line">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3 mt-3 pt-3 border-t border-line">
                       <a
                         href="tel:0392996307"
-                        className="inline-flex items-center justify-center gap-2 font-mono text-xs text-ink hover:text-brand-ink bg-surface hover:bg-line border border-line hover:border-brand-orange/40 py-2.5 px-3 rounded-sm transition-all shadow-sm active:scale-95 group/btn"
+                        className="btn-stacked focus-terminal inline-flex items-center justify-center gap-2 font-mono text-xs text-ink hover:text-brand-ink bg-surface hover:bg-line border border-line hover:border-brand-orange/40 py-2.5 px-3 rounded-sm transition-all shadow-sm active:scale-95 group/btn"
                         title="Gọi Hoàng Đỗ: 0392.996.307"
                       >
                         <PhoneIcon size={12} className="w-3 h-3 text-brand-ink shrink-0 transition-transform group-hover/btn:scale-110" />
@@ -298,7 +298,7 @@ export default function Contact({ lang }: ContactProps) {
                         href="https://zalo.me/0392996307"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold text-white bg-gradient-to-r from-[#0068FF] to-[#0084FF] hover:from-[#0058e6] hover:to-[#0074e6] py-2.5 px-3 rounded-sm   transition-all active:scale-95"
+                        className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold btn-stacked focus-terminal bg-ink text-canvas hover:opacity-90 py-2.5 px-3 rounded-sm   transition-all active:scale-95"
                       >
                         <SiZalo className="w-3.5 h-3.5 shrink-0" />
                         <span>Chat Zalo</span>
@@ -329,10 +329,10 @@ export default function Contact({ lang }: ContactProps) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-line">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3 mt-3 pt-3 border-t border-line">
                       <a
                         href="tel:0867474204"
-                        className="inline-flex items-center justify-center gap-2 font-mono text-xs text-ink hover:text-brand-ink bg-surface hover:bg-line border border-line hover:border-brand-orange/40 py-2.5 px-3 rounded-sm transition-all shadow-sm active:scale-95 group/btn"
+                        className="btn-stacked focus-terminal inline-flex items-center justify-center gap-2 font-mono text-xs text-ink hover:text-brand-ink bg-surface hover:bg-line border border-line hover:border-brand-orange/40 py-2.5 px-3 rounded-sm transition-all shadow-sm active:scale-95 group/btn"
                         title="Gọi Minh Đức: 0867.474.204"
                       >
                         <PhoneIcon size={12} className="w-3 h-3 text-brand-ink shrink-0 transition-transform group-hover/btn:scale-110" />
@@ -342,7 +342,7 @@ export default function Contact({ lang }: ContactProps) {
                         href="https://zalo.me/0867474204"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold text-white bg-gradient-to-r from-[#0068FF] to-[#0084FF] hover:from-[#0058e6] hover:to-[#0074e6] py-2.5 px-3 rounded-sm   transition-all active:scale-95"
+                        className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold btn-stacked focus-terminal bg-ink text-canvas hover:opacity-90 py-2.5 px-3 rounded-sm   transition-all active:scale-95"
                       >
                         <SiZalo className="w-3.5 h-3.5 shrink-0" />
                         <span>Chat Zalo</span>
@@ -373,10 +373,10 @@ export default function Contact({ lang }: ContactProps) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-line">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-3 mt-3 pt-3 border-t border-line">
                       <a
                         href="tel:0359708826"
-                        className="inline-flex items-center justify-center gap-2 font-mono text-xs text-ink hover:text-brand-ink bg-surface hover:bg-line border border-line hover:border-brand-orange/40 py-2.5 px-3 rounded-sm transition-all shadow-sm active:scale-95 group/btn"
+                        className="btn-stacked focus-terminal inline-flex items-center justify-center gap-2 font-mono text-xs text-ink hover:text-brand-ink bg-surface hover:bg-line border border-line hover:border-brand-orange/40 py-2.5 px-3 rounded-sm transition-all shadow-sm active:scale-95 group/btn"
                         title="Gọi Đỗ Khang: 0359.708.826"
                       >
                         <PhoneIcon size={12} className="w-3 h-3 text-brand-ink shrink-0 transition-transform group-hover/btn:scale-110" />
@@ -386,7 +386,7 @@ export default function Contact({ lang }: ContactProps) {
                         href="https://zalo.me/0359708826"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold text-white bg-gradient-to-r from-[#0068FF] to-[#0084FF] hover:from-[#0058e6] hover:to-[#0074e6] py-2.5 px-3 rounded-sm   transition-all active:scale-95"
+                        className="inline-flex items-center justify-center gap-2 font-mono text-xs font-bold btn-stacked focus-terminal bg-ink text-canvas hover:opacity-90 py-2.5 px-3 rounded-sm   transition-all active:scale-95"
                       >
                         <SiZalo className="w-3.5 h-3.5 shrink-0" />
                         <span>Chat Zalo</span>
