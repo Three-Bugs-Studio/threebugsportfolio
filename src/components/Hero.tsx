@@ -2,7 +2,6 @@ import React from "react";
 import { ArrowUpRightIcon } from "./ui/MajesticIcon";
 import TwoTone from "./ui/TwoTone";
 import { TRANSLATIONS } from "../data";
-import racksImg from "@/assets/hero/server-racks.webp";
 
 interface HeroProps {
   lang: "vi" | "en";
@@ -24,25 +23,31 @@ const PROOF = {
   ],
 };
 
-// Flat geometric accents (orange + ink) that sit around the headline, as on the reference.
+// One isometric cube drawn like the logo: light top, orange left face, light or orange right face.
+function Cube({ className, solid = false }: { className: string; solid?: boolean }) {
+  return (
+    <svg className={`absolute ${className}`} viewBox="0 0 100 112" strokeWidth="3" strokeLinejoin="round">
+      <g className="stroke-canvas">
+        <path d="M50 4 L96 30 L50 56 L4 30 Z" className="fill-ink" />
+        <path d="M4 30 L50 56 L50 108 L4 82 Z" className="fill-brand-orange" />
+        <path d="M96 30 L96 82 L50 108 L50 56 Z" className={solid ? "fill-brand-orange" : "fill-ink"} />
+      </g>
+    </svg>
+  );
+}
+
+// Three cubes, three bugs.
 function Shapes() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
-      <svg className="absolute right-0 top-2 w-24 lg:w-32" viewBox="0 0 100 100" fill="none">
-        <path d="M8 18 L92 4 L52 92 Z" className="fill-brand-orange" />
-        <path d="M8 18 L52 92 L30 40 Z" className="fill-ink/80" />
-      </svg>
-      <svg className="absolute right-[20%] top-[38%] w-12 lg:w-16" viewBox="0 0 100 100" fill="none">
-        <path d="M0 100 A100 100 0 0 1 100 0 L100 100 Z" className="fill-brand-orange/90" />
-      </svg>
-      <svg className="absolute right-[6%] top-[56%] w-8 lg:w-10" viewBox="0 0 100 100" fill="none">
-        <path d="M0 80 L100 20 L70 100 Z" className="stroke-ink" strokeWidth="6" strokeLinejoin="round" />
-      </svg>
+      <Cube className="right-[3%] top-2 w-28 lg:w-40" />
+      <Cube className="right-[19%] top-[36%] w-14 lg:w-20" solid />
+      <Cube className="right-[5%] top-[52%] w-9 lg:w-12" />
     </div>
   );
 }
 
-// Two-tone statement, proof row, then one large rounded photo (the reference's hero video slot).
+// Two-tone statement and proof row on the cube's isometric grid.
 export default function Hero({ lang }: HeroProps) {
   const t = TRANSLATIONS[lang];
   const vi = lang === "vi";
@@ -54,6 +59,7 @@ export default function Hero({ lang }: HeroProps) {
 
   return (
     <section id="hero" className="bg-canvas pt-28 md:pt-36 pb-12 md:pb-20 relative overflow-hidden">
+      <div aria-hidden="true" className="iso-grid pointer-events-none absolute inset-0" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative">
         <Shapes />
 
@@ -63,7 +69,7 @@ export default function Hero({ lang }: HeroProps) {
             e.preventDefault();
             scrollTo("workspace");
           }}
-          className="relative inline-flex items-center gap-3 border border-line bg-surface px-4 py-2 rounded-full font-mono text-xs uppercase tracking-[0.14em] text-ink hover:border-brand-orange transition-colors focus-terminal"
+          className="btn-stacked relative inline-flex items-center gap-3 border border-line bg-surface pl-5 pr-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:border-brand-orange transition-colors focus-terminal"
         >
           <span className="text-brand-ink font-semibold">{vi ? "Mới" : "New"}</span>
           <span className="hidden sm:inline">{vi ? "Three Bugs Workspace: studio và khách cùng theo dõi dự án" : "Three Bugs Workspace: studios and clients follow a project together"}</span>
@@ -85,7 +91,7 @@ export default function Hero({ lang }: HeroProps) {
         <div className="relative flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-10">
           <button
             onClick={() => scrollTo("app-contact-section")}
-            className="btn-stacked font-mono text-xs uppercase tracking-widest px-7 py-4 rounded-full bg-brand-orange text-[#090909] font-semibold inline-flex items-center justify-center gap-3 transition-colors hover:bg-ink hover:text-canvas focus-terminal"
+            className="btn-stacked font-mono text-xs uppercase tracking-widest px-8 py-4 bg-brand-orange text-[#090909] font-semibold inline-flex items-center justify-center gap-3 transition-colors hover:bg-ink hover:text-canvas focus-terminal"
           >
             <span>{t.navStartProject}</span>
             <ArrowUpRightIcon size={14} />
@@ -98,10 +104,10 @@ export default function Hero({ lang }: HeroProps) {
           </button>
         </div>
 
-        <dl className="relative grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 mt-16 md:mt-20">
+        <dl className="relative grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 mt-16 md:mt-20 pl-2">
           {PROOF[lang].map((p) => (
-            <div key={p.label}>
-              <dd className="font-display font-semibold text-3xl md:text-4xl tracking-[-0.03em] text-ink md:whitespace-nowrap">{p.value}</dd>
+            <div key={p.label} className="iso-block iso-block-quiet bg-surface p-4 md:p-5">
+              <dd className="font-display font-semibold text-2xl md:text-3xl tracking-[-0.03em] text-ink">{p.value}</dd>
               <p className="text-sm text-ink-muted mt-3 leading-relaxed max-w-[16rem]">{p.note}</p>
               <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink underline underline-offset-4 decoration-brand-orange/50 mt-3">{p.label}</dt>
             </div>
@@ -109,11 +115,6 @@ export default function Hero({ lang }: HeroProps) {
         </dl>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-14 md:mt-20">
-        <div className="relative overflow-hidden rounded-3xl bg-[#0b0a09] aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/7]">
-          <img src={racksImg} alt="" width={2400} height={1347} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center" />
-        </div>
-      </div>
     </section>
   );
 }
