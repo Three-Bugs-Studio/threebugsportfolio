@@ -39,7 +39,7 @@ export function TemplateCard({ t, lang }: { t: Template; lang: Lang }) {
   const vi = lang === "vi";
   const cat = TEMPLATE_CATEGORIES.find((c) => c.id === t.cat)!;
   return (
-    <article className="group bg-surface border border-line  overflow-hidden flex flex-col transition-colors hover:border-brand-orange/50">
+    <article className="group iso-block iso-block-quiet bg-surface overflow-hidden flex flex-col">
       <a href={t.url} target="_blank" rel="noreferrer" className="block relative focus-terminal" aria-label={`${t.name}: ${vi ? "xem demo" : "live demo"}`}>
         <div className="aspect-[16/10] overflow-hidden bg-surface">
           <img
