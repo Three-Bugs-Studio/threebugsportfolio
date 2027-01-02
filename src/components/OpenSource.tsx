@@ -191,8 +191,8 @@ function LaunchPanel({ product, name, vi }: { product: Product; name: string; vi
   );
 }
 
-const CARD = "bg-surface border border-line rounded-3xl overflow-hidden scroll-mt-24";
-const BTN = "font-mono text-xs uppercase tracking-widest text-center px-6 py-3.5 rounded-full focus-terminal";
+const CARD = "iso-block iso-block-quiet bg-surface overflow-hidden scroll-mt-24";
+const BTN = "font-mono text-xs uppercase tracking-widest text-center px-6 py-3.5 focus-terminal";
 const BTN_MAIN = `btn-stacked ${BTN} bg-brand-orange text-[#090909] font-semibold`;
 const BTN_LINE = `btn-stacked ${BTN} border border-line text-ink`;
 
