@@ -50,7 +50,7 @@ export default function Templates() {
       <header className="sticky top-0 z-40 bg-canvas/90 backdrop-blur-xl border-b border-line">
         <div className="max-w-7xl mx-auto px-4 md:px-12 py-3.5 flex items-center justify-between gap-4">
           <a href="/" className="flex items-center gap-3 focus-terminal" aria-label="Three Bugs Studio">
-            <Logo className="h-8" antennae={false} />
+            <Logo className="h-9" />
             <span className="font-mono text-xs tracking-widest text-ink-muted hover:text-ink transition-colors">
               ← {vi ? "TRANG CHỦ" : "HOME"}
             </span>
