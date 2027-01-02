@@ -171,8 +171,8 @@ export default function CardNav({
             className="flex items-center gap-2 md:gap-3 group interactive focus:outline-none"
             id="card-nav-logo"
           >
-            <Logo className="h-9 md:hidden" antennae={false} />
-            <Logo wordmark animate className="hidden md:block h-11" />
+            <Logo className="h-10 md:hidden" />
+            <Logo wordmark className="hidden md:block h-11" />
           </a>
 
           {/* Desktop & Mobile Nav Actions */}
@@ -250,7 +250,7 @@ export default function CardNav({
             <a
               href="#app-contact-section"
               onClick={(e) => handleScrollTo(e, "#app-contact-section")}
-              className="hidden lg:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-5 py-2 rounded-sm font-bold transition-all duration-300 interactive shadow-lg"
+              className="btn-stacked bg-brand-orange focus-terminal hidden lg:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest px-6 py-2.5 font-bold interactive"
               style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
               id="card-nav-cta-btn"
             >
