@@ -119,14 +119,14 @@ export default function Footer({ lang }: FooterProps) {
             <div className="flex flex-col sm:flex-row gap-3 max-w-md">
               <a
                 href={`mailto:${EMAIL}`}
-                className="flex-1 min-w-0 truncate rounded-full border border-ink/70 px-5 py-3 text-sm text-ink-muted hover:text-ink hover:border-ink transition-colors focus-terminal"
+                className="btn-stacked flex-1 min-w-0 truncate border border-ink/70 text-sm text-ink-muted hover:text-ink focus-terminal"
               >
                 {EMAIL}
               </a>
               <a
                 href="#app-contact-section"
                 onClick={(e) => scrollToSection(e, "app-contact-section")}
-                className="rounded-full border border-ink/70 bg-ink px-6 py-3 text-sm text-canvas text-center hover:bg-brand-orange hover:border-brand-orange hover:text-[#090909] transition-colors focus-terminal"
+                className="btn-stacked bg-brand-orange text-sm font-semibold text-[#090909] focus-terminal"
               >
                 {vi ? "Gửi yêu cầu dự án" : "Start a project"}
               </a>
