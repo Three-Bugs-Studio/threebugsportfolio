@@ -35,7 +35,7 @@ export default function Testimonials({ lang }: TestimonialsProps) {
         </h2>
 
         {/* Dynamic Testimonial Card */}
-        <div className="w-full rounded-3xl border border-line bg-surface px-6 py-10 md:px-16 md:py-16 min-h-[220px] md:min-h-[200px] flex items-center justify-center relative">
+        <div className="w-full iso-block bg-surface px-6 py-10 md:px-16 md:py-16 min-h-[220px] md:min-h-[200px] flex items-center justify-center relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeIdx}
